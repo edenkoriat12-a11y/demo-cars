@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>רכבי הדגמות ארצי</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="רכבי הדגמות ארצי">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:Assistant,-apple-system,Arial,sans-serif}
+#wrap{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#sp{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#FFF;background:radial-gradient(90% 55% at 50% 30%,#2A56A8,transparent),#0B1B3A;transition:opacity .25s}
+#sp img{width:112px;height:112px;border-radius:28px}#sp b{font-size:27px}#sp span{color:#DCE5EC;font-size:15px;text-align:center;padding:0 24px}
+#pb{position:absolute;left:12px;right:12px;bottom:96px;z-index:3;max-width:480px;margin:0 auto;box-sizing:border-box;background:#0B1F2A;color:#FFF;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none;font-size:16px;font-weight:700}
+#pb div{display:flex;gap:8px;margin-top:12px}#pb button{min-height:48px;border:0;border-radius:14px;font:800 16px inherit;font-family:inherit;font-weight:800;font-size:16px}#py{flex:1;background:#1D4ED8;color:#FFF}#pn{background:rgba(255,255,255,.16);color:#FFF;padding:0 16px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <iframe id="app" title="רכבי הדגמות ארצי" allow="clipboard-write"></iframe>
+  <div id="sp"><img src="icon-180.png" alt="יונדאי"><b>רכבי הדגמות ארצי</b><span id="st">טוען…</span></div>
+  <div id="pb">🔔 לקבל הודעה כשצריך לעדכן ק״מ או כשמבקשים רכב?<div><button id="py">הפעלת התראות</button><button id="pn">לא עכשיו</button></div></div>
+</div>
+<script>
+  // הדף הזה ציבורי: אין בו שום נתון, לוחית או קוד. הכול מגיע מהשרת אחרי כניסה.
+  var EXEC = 'https://script.google.com/macros/s/AKfycbxZrNasH-k19nUfcWOOcDZ-X7thgs2J-0k7ndVAIbNO3ctUNzd2Y9AkL2nml_JxwnvF/exec', f = document.getElementById('app'), W = null, O = '', PK = '', asked = false;
+  function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function put(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  function $(i) { return document.getElementById(i); }
+  function inside(w) { for (var i = 0; i < 6 && w; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; }
+  function toApp(m) { if (W) try { W.postMessage(m, O); } catch (e) {} }
+  function show() { var s = $('sp'); s.style.opacity = 0; setTimeout(function () { s.style.display = 'none'; }, 260); }
+  window.addEventListener('message', function (e) {
+    var h = ''; try { h = new URL(e.origin); } catch (x) { return; }
+    if (h.protocol !== 'https:' || !/\.googleusercontent\.com$/.test(h.hostname) || !inside(e.source)) return;   // רק האפליקציה שבתוך הדף הזה
+    var m = e.data || {}; W = e.source; O = e.origin;
+    if (m.dc === 'hello') { var c = null; try { c = JSON.parse(get('dcCache') || 'null'); } catch (x) {} toApp({ dc: 'tok', tok: get('dcTok'), cache: c }); show(); }
+    if (m.dc === 'login' && /^[a-f0-9]{64}$/.test(m.tok)) put('dcTok', m.tok);
+    if (m.dc === 'save' && m.c) put('dcCache', JSON.stringify(m.c));
+    if (m.dc === 'logout') { put('dcTok', ''); put('dcCache', ''); }
+    if (m.dc === 'tel' && /^\d{9,12}$/.test(m.p)) location.href = 'tel:' + m.p;
+    if (m.dc === 'push' && m.key) { PK = m.key; check(!!m.on); }
+    if (m.dc === 'pushask') ask();
+  });
+  function pushOk() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+  function st(s) { toApp({ dc: 'pushst', st: s }); }
+  function u8(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function same(sub) { try { var a = new Uint8Array(sub.options.applicationServerKey), b = u8(PK); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); } catch (e) { return false; } }
+  function subscribe() {
+    return navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (r) { return r.pushManager.getSubscription().then(function (o) { if (o && same(o)) return o; return (o ? o.unsubscribe() : Promise.resolve()).then(function () { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(PK) }); }); }); })
+      .then(function (s) { toApp({ dc: 'pushsub', sub: JSON.parse(JSON.stringify(s)), asked: asked }); asked = false; }).catch(function () { st('off'); });
+  }
+  function check(on) {
+    if (!pushOk()) return st('no'); var p = Notification.permission; if (p === 'denied') return st('denied');
+    if (p === 'granted') { navigator.serviceWorker.getRegistration().then(function (r) { return r ? r.pushManager.getSubscription() : null; }).then(function (s) { if (!on || !s || !same(s)) return subscribe(); st('on'); }).catch(function () { st('off'); }); return; }
+    st('off');
+  }
+  function ask() { if (!pushOk()) return st('no'); if (Notification.permission === 'granted') return subscribe(); if (Notification.permission === 'denied') return st('denied'); $('pb').style.display = 'block'; }
+  $('py').onclick = function () { asked = true; $('pb').style.display = 'none'; Notification.requestPermission().then(function (p) { if (p === 'granted') return subscribe(); st(p === 'denied' ? 'denied' : 'off'); }).catch(function () { st('off'); }); };
+  $('pn').onclick = function () { $('pb').style.display = 'none'; };
+  f.src = EXEC; setTimeout(function () { $('st').textContent = 'לוקח קצת יותר מהרגיל. אם זה נשאר ככה, סגרו ופתחו שוב.'; }, 15000);
+</script>
+</body>
+</html>

@@ -282,12 +282,12 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
   </section></sc-if>
   <section class="card">
     <div style="display: flex; justify-content: space-between; align-items: center"><b class="h">זיכוי</b><span style="{{car.crS}}">{{car.crText}}</span></div>
-    <div class="kv"><span>עלייה לכביש<sc-if value="{{roadAuto}}"> <small style="color: #15703B; font-weight: 800; font-size: 12.5px">✨ מולא לבד</small></sc-if></span><span style="{{car.roadS}}">{{car.roadShow}}</span></div>
+    <div class="kv"><span>עלייה לכביש<sc-if value="{{roadAuto}}"> <small style="color: #15703B; font-weight: 800; font-size: 12.5px">✨ מולא לבד</small></sc-if></span><span style="display: flex; align-items: center; gap: 8px"><span style="{{car.roadS}}">{{car.roadShow}}</span><sc-if value="{{canKm}}"><button onClick="{{roadGo}}" class="b2 mini" style="background: #1D4ED8; color: #FFFFFF">עדכון</button></sc-if></span></div>
     <sc-if value="{{canKm}}"><button onClick="{{toggleKeys}}" style="{{keysBtn}}">{{keysText}}</button></sc-if>
     <sc-if value="{{startOn}}"><button onClick="{{startOne}}" class="b2" style="flex: none">{{startT}}</button></sc-if>
     <sc-if value="{{opsNote}}"><span class="s">ק״מ, מפתחות וזיכוי של הרכב הזה מתעדכנים במרכז תפעול.</span></sc-if>
     <sc-if value="{{noKm}}"><div class="kv"><span>2 מפתחות וברזלים</span><b>{{keysShort}}</b></div></sc-if>
-    <sc-if value="{{canCredit}}"><div style="display: flex; gap: 8px"><input type="date" value="{{f.cr.v}}" onChange="{{f.cr.on}}" class="in" style="flex: 1; min-width: 0"><button onClick="{{creditSave}}" class="bdark" style="background: #4C1D95">שינוי תאריך</button></div></sc-if>
+    <sc-if value="{{canCredit}}"><span class="lb">שינוי תאריך הזיכוי</span><div style="display: flex; gap: 8px"><input type="date" value="{{f.cr.v}}" onChange="{{f.cr.on}}" class="in" style="flex: 1; min-width: 0"><button onClick="{{creditSave}}" class="bdark" style="background: #4C1D95">שמירה</button></div></sc-if>
     <sc-if value="{{noCredit}}"><span class="s">120 יום מעלייה לכביש. רק מנהל האזור משנה תאריך.</span></sc-if>
     <sc-if value="{{canRemove}}"><button onClick="{{openRm}}" class="bno" style="min-height: 52px; font-size: 16px; flex: none">זיכוי / הרכב נאסף</button></sc-if>
   </section>
@@ -468,6 +468,16 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
     <button onClick="{{addKeys}}" style="{{addKeysS}}">{{addKeysT}}</button>
     <span class="s">המייל על הרכב החדש יישלח ל{{addToN}}</span>
     <div style="display: flex; gap: 8px"><button onClick="{{saveAdd}}" class="bpri" style="flex: 2">קבלת הרכב ושליחת מייל</button><button onClick="{{closeSheets}}" class="b2">ביטול</button></div>
+  </div></div>
+</sc-if>
+
+<sc-if value="{{roadOpen}}">
+  <div class="ov"><div class="sh">
+    <b class="t">עלייה לכביש</b><span class="s">{{car.model}} · {{car.plate}}</span>
+    <label>באיזה תאריך הרכב עלה לכביש<input type="date" value="{{f.road.v}}" onChange="{{f.road.on}}" class="in"></label>
+    <sc-if value="{{roadHas}}"><button onClick="{{roadUse}}" class="row" style="background: #E3F6EA; box-shadow: none"><span class="bell">✨</span><span class="col"><b class="m">{{roadG}}</b></span><span class="b2 mini" style="display: flex; align-items: center">מילוי</span></button></sc-if>
+    <span class="s">{{roadCr}}</span>
+    <div style="display: flex; gap: 8px"><button onClick="{{roadSave}}" class="bpri" style="flex: 2">שמירה</button><button onClick="{{closeSheets}}" class="b2">ביטול</button></div>
   </div></div>
 </sc-if>
 
@@ -673,11 +683,11 @@ class Component extends DCLogic {
     }, function () { s.sending = false; if (loud) s.say('עדיין אין קליטה. הק״מ שמור בטלפון'); });
   }
   paint() { super.paint(); this.trail(); }
-  sheet() { var s = this.state; return ['cf', 'photo', 'ask', 'newCode', 'user', 'msg', 'many', 'callBr', 'add', 'rm', 'mail', 'nr', 'req', 'note', 'info'].filter(function (k) { return s[k]; })[0] || ''; }
+  sheet() { var s = this.state; return ['cf', 'photo', 'ask', 'newCode', 'user', 'msg', 'many', 'callBr', 'add', 'rm', 'mail', 'nr', 'req', 'note', 'roadO', 'info'].filter(function (k) { return s[k]; })[0] || ''; }
   depth() { var s = this.state; if (!s.me || !s.scr) return 0; return (['quick', 'car', 'list', 'staff', 'arc'].indexOf(s.scr) > -1 || (s.scr === 'all' && s.selKey) ? 2 : s.scr === 'home' || s.scr === 'area' ? 0 : 1) + (this.sheet() ? 1 : 0); }
   trail() { if (!window.SHELL || this.pop) return; var d = this.depth(); while (this.hd < d) window.history.pushState({ d: ++this.hd }, ''); if (this.hd > d) { this.pop = true; window.history.go(d - this.hd); } }
   onPop(e) { var s = this, k; s.hd = (e.state && e.state.d) || 0; if (s.pop) { s.pop = false; s.trail(); return; } if (!s.state.me || s.state.busy) { s.trail(); return; }
-    if (k = s.sheet()) { if (['cf', 'photo', 'ask', 'info', 'callBr'].indexOf(k) > -1) { var o = { waMode: false }; if (k === 'info') o.f = {}; o[k] = k === 'photo' || k === 'callBr' ? '' : null; s.setState(o); } else s.setState({ newCode: null, user: null, msg: null, many: null, add: false, rm: false, mail: '', nr: null, req: false, note: false, img: '', f: {} }); }
+    if (k = s.sheet()) { if (['cf', 'photo', 'ask', 'info', 'roadO', 'callBr'].indexOf(k) > -1) { var o = { waMode: false }; if (k === 'info' || k === 'roadO') o.f = {}; o[k] = k === 'photo' || k === 'callBr' ? '' : null; s.setState(o); } else s.setState({ newCode: null, user: null, msg: null, many: null, add: false, rm: false, mail: '', nr: null, req: false, note: false, img: '', f: {} }); }
     else if (s.depth() > 1) s._back(); else if (s.depth() === 1) s._home(); s.trail(); }
   find(v) {
     var s = this, p = np(v), g = s.state.gv; clearTimeout(s.fT); if (g && g.p !== p) { var f = Object.assign({}, s.state.f); Object.keys(g.set || {}).forEach(function (k) { if (f[k] === g.set[k]) f[k] = ''; }); s.setState({ gv: null, f: f }); }
@@ -868,7 +878,7 @@ class Component extends DCLogic {
     var kmLeft = cars.filter(function (c) { return c.br === car.br && !c.ops && c.id !== car.id && c.updOn !== ds(TODAY); }).sort(worst);
     self._back = back; self._home = go(HOME[role]);
     var JUMP = 2000, jumpQ = function (L, go) { ask(L.length === 1 ? 'לבדוק רגע את הק״מ' : 'לבדוק רגע ' + L.length + ' רכבים', L.map(function (x) { return x.m + ': ' + fmt(x.o) + ' ← ' + fmt(x.n) + ' (קפיצה של ' + fmt(x.n - x.o) + ')'; }).join(' · '), 'נכון, לשמור', function () { self.setState({ cf: null }); go(); }, 1); };
-    var closed = { cf: null, many: null, waMode: false, callBr: '', add: false, rm: false, mail: '', nr: null, req: false, note: false, photo: '', user: null, newCode: null, img: '', f: {} };
+    var closed = { cf: null, many: null, waMode: false, callBr: '', add: false, rm: false, mail: '', nr: null, req: false, note: false, photo: '', user: null, newCode: null, img: '', roadO: null, f: {} };
     var kmN = num(s.f.km), kmLow = kmN != null && kmN < car.km, addRoad = un(F('road')), addCr = addRoad ? add(addRoad, 120) : null;
     var kv = function (k, v, st) { return { k: k, v: v || '—', s: st || '' }; }, okC = function (o) { return o === 'לא תקין' ? 'color: #A61B1B' : o === 'תקין' ? 'color: #15703B' : ''; };
     var keyBtn = function (on) { return 'border: 0; min-height: 52px; border-radius: 16px; font-size: 16px; font-weight: 800; ' + (on ? 'background: #15803D; color: #FFFFFF' : 'background: #FFF0D9; color: #8A4B08'); };
@@ -896,6 +906,10 @@ class Component extends DCLogic {
       kmNextOn: canKm && s.kmDone === car.id && kmN == null, kmHasNext: kmLeft.length > 0, kmAllDone: !kmLeft.length && !self.lost.length, kmNextT: kmLeft.length ? 'לרכב הבא: ' + kmLeft[0].model : '', kmNextS: kmLeft.length === 1 ? 'נשאר רכב אחד בלי עדכון היום' : 'נשארו ' + kmLeft.length + ' בלי עדכון היום',
       kmNext: function () { self.setState({ scr: 'car', car: kmLeft[0].id, f: {}, info: false, histAll: false, kmDone: '' }); self.paint(); var m = document.querySelector('main'), i = document.querySelector('input[placeholder="ק״מ חדש"]'); if (m) m.scrollTop = 0; if (i) i.focus(); },
       toggleKeys: function () { var on = !car.keys, cid = car.id; self.quickAct('keys', { id: cid, on: on }, function (d) { d.cars.forEach(function (c) { if (c.id === cid) c.keys = on; }); }); }, keysBtn: keyBtn(car.keys), keysText: car.keys ? '✓ 2 מפתחות וברזלים' : 'לסמן: 2 מפתחות וברזלים', keysShort: car.keys ? '✓ יש' : 'לא סומן',
+      roadOpen: !!s.roadO, roadGo: function () { var cid = car.id, p = np(car.plate); self.setState({ roadO: { id: cid }, info: false, f: { road: iso(car.roadD) } });
+          self.run('apiFind', [self.tok, p]).then(function (r) { if (r.ok && r.hit && r.hit.road && self.state.roadO && self.state.roadO.id === cid) self.setState({ roadO: { id: cid, g: r.hit.road } }); }, function () {}); },
+      roadHas: !!(s.roadO && s.roadO.g && s.roadO.g !== s.f.road), roadG: s.roadO && s.roadO.g ? 'במשרד התחבורה: ' + ds(un(s.roadO.g)) : '', roadUse: function () { setF({ road: s.roadO.g }); }, roadCr: addCr && !car.crBy ? 'תאריך זיכוי: ' + ds(addCr) + ' (120 יום)' : car.crBy ? 'תאריך הזיכוי שנקבע לא ישתנה' : '',
+      roadSave: function () { if (!addRoad) { self.say('בחרו תאריך עלייה לכביש'); return; } if (addRoad > TODAY) { self.say('התאריך עוד לא הגיע'); return; } act('road', { id: car.id, date: F('road') }, closed); },
       canCredit: isArea, noCredit: !isArea, creditSave: function () { var d = un(F('cr')); if (!d) { self.say('בחרו תאריך'); return; } act('credit', { id: car.id, date: F('cr') }, { f: {} }); },
       carRows: [kv('רמת גימור', car.trim), kv('שנת דגם', car.year || 'לא הוזן', car.year ? '' : 'color: #8A4B08'), kv('צבע', car.color || 'לא הוזן', car.color ? '' : 'color: #8A4B08'), kv('קוד הרכב', car.code), kv('תאריך הגעה', car.arrD ? ds(car.arrD) + ' · ' + dd(car.arrD, TODAY) + ' ימים אצלנו' : 'לא הוזן'), kv('הרכב הגיע', car.ok || 'לא צוין', okC(car.ok))].concat(car.cond ? [kv('הערות מצב', car.cond)] : []).concat([kv('ק״מ קודם', car.prev != null ? fmt(car.prev) : '—')]),
       infoOpen: !!s.info, infoCan: mayEdit && !s.info, infoFull: !car.ops, opsNote: !!car.ops && mayEdit, mayEdit: mayEdit, infoClose: set({ info: false, f: {} }), infoEdit: function () { self.setState(infoF(car)); }, infoFix: !car.ops && role !== 'worker',

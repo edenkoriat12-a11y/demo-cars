@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="dcv" content="29">
+<meta name="dcv" content="32">
 <title>רכבי הדגמות ארצי</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -296,6 +296,20 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
   <span class="s" style="text-align: center; padding: 0 8px">{{cs.at}}</span>
 </sc-if>
 
+<sc-if value="{{isVs}}">
+  <span style="flex: none; background: #FFF0D9; color: #8A4B08; border-radius: 14px; padding: 9px 12px; text-align: center; font-size: 14.5px; font-weight: 800">לעובדים בלבד, לא להראות ללקוח</span>
+  <sc-if value="{{vs.many}}"><div class="chips" style="flex: none"><sc-for list="{{vs.chips}}" as="x"><button onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for></div></sc-if>
+  <section class="card" style="flex: none"><b class="h">מול {{vs.n}}</b>
+    <div style="display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1fr); gap: 5px; align-items: stretch"><span></span><span style="text-align: center; font-size: 14.5px; font-weight: 800">אצלנו<span class="s" style="display: block">{{vs.us}}</span></span><span style="text-align: center; font-size: 14.5px; font-weight: 800">אצלם<span class="s" style="display: block" dir="ltr">{{vs.them}}</span></span>
+      <sc-for list="{{vs.rows}}" as="x"><span style="font-size: 13.5px; font-weight: 700; color: #52616C; align-self: center; line-height: 1.25">{{x.l}}</span><span style="{{x.as}}">{{x.a}}</span><span style="{{x.bs}}">{{x.b}}</span></sc-for></div>
+    <span class="s">ירוק: אצלנו עדיף. כתום: אצלם עדיף.</span>
+    <sc-if value="{{vs.noteOn}}"><sc-for list="{{vs.note}}" as="x"><span style="font-size: 14px; line-height: 1.35; color: #33424E">שימו לב: {{x.t}}</span></sc-for></sc-if></section>
+  <sc-if value="{{vs.hasOn}}"><section class="card" style="flex: none"><b class="h">יש אצלנו, לא מופיע אצלם</b><div style="display: flex; flex-wrap: wrap; gap: 7px"><sc-for list="{{vs.has}}" as="x"><span class="cq">{{x.t}}</span></sc-for></div></section></sc-if>
+  <sc-if value="{{vs.qOn}}"><section class="card" style="flex: none; gap: 14px"><b class="h">הלקוח אומר, ומה עונים</b><sc-for list="{{vs.q}}" as="x"><span style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 15.5px; line-height: 1.3">{{x.q}}</strong><span style="font-size: 15px; line-height: 1.4; color: #33424E">{{x.a}}</span></span></sc-for></section></sc-if>
+  <section class="card" style="flex: none"><b class="h">למה לקנות בכלמוביל</b><sc-for list="{{vs.co}}" as="x"><span style="display: flex; gap: 8px; font-size: 15px; line-height: 1.4"><span style="flex: none; color: #15703B; font-weight: 800">✓</span><span>{{x.t}}</span></span></sc-for></section>
+  <span class="s" style="text-align: center; padding: 0 8px">{{vs.at}}</span>
+</sc-if>
+
 <sc-if value="{{isCar}}">
   <section class="stg" style="{{bgCar}}">
     <div class="stgC">
@@ -306,7 +320,7 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
       <img src="{{car.pic}}" alt="{{car.model}}" class="car">
     </div>
   </section>
-  <sc-if value="{{csOn}}"><button onClick="{{csGo}}" class="bpri" style="flex: none; min-height: 66px; font-size: 19px; line-height: 1.25">מחיר ואבזור<span style="display: block; font-size: 14.5px; font-weight: 500; margin-top: 2px">מסך להראות ללקוח</span></button></sc-if><sc-if value="{{csWhyOn}}"><span class="s" style="text-align: center">{{csWhy}}</span></sc-if>
+  <sc-if value="{{csOn}}"><button onClick="{{csGo}}" class="bpri" style="flex: none; min-height: 66px; font-size: 19px; line-height: 1.25">מחיר ואבזור<span style="display: block; font-size: 14.5px; font-weight: 500; margin-top: 2px">מסך להראות ללקוח</span></button></sc-if><sc-if value="{{vsOn}}"><button onClick="{{vsGo}}" class="b2" style="flex: none; min-height: 58px; line-height: 1.25">השוואה למתחרים<span style="display: block; font-size: 13.5px; font-weight: 600; margin-top: 2px; color: #8A4B08">לעובדים בלבד, לא להראות ללקוח</span></button></sc-if><sc-if value="{{csWhyOn}}"><span class="s" style="text-align: center">{{csWhy}}</span></sc-if>
   <section class="card">
     <span style="height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; display: block"><span style="{{car.barStyle}}"></span></span>
     <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span style="{{car.capS}}">{{car.capLeft}}</span><span style="{{car.ageStyle}}">{{car.updText}}</span></div>
@@ -694,7 +708,7 @@ function picOf(m, color) {
   return baseOf(h[1]);
 }
 var TRIMS = [['NLINE', /n\s*-?\s*line/i, 'N Line'], ['PREMIUM', /premium|פרימיום/i, 'פרימיום'], ['PRIME', /(^|\s)(prime|פריי?ם)/i, 'פריים'], ['PURE', /pure|פיור/i, 'פיור'], ['ULTIMATE', /ultimate|אולטי?מי?יי?ט/i, 'אולטימייט'], ['ULTRA', /ultra|אולטרה/i, 'אולטרה'], ['EXCELLENCE', /excel+ence|אקסל+נס/i, 'אקסלנס'], ['ONE', /(^|\s)one(\s|$)|וואן/i, 'One'], ['ICON', /icon|אייקון/i, 'אייקון'], ['PRO', /(^|\s)(pro|פרו)(\s|$)/i, 'פרו'], ['LUXURY', /luxury|לוקשורי|לקשרי/i, 'לוקשורי'], ['LIMITED', /limited|לימיטד/i, 'לימיטד'], ['CALLIGRAPHY', /calligra|קליגרפי/i, 'קליגרפי'], ['PERFORMANCE', /performance|פרפורמנס/i, 'פרפורמנס'], ['SUPREME', /supreme|סופרים/i, 'סופרים']];
-function degTxt(c) { if (!c.dg) return c.pre || !c.road ? 'יופיע אחרי העלייה לכביש' : 'לא נמצא ברישום'; var a = c.dg.replace(/^~/, '').split('|'); return a[0] + (a[1] ? ' · ' + a[1] : '') + (c.dg[0] === '~' ? ' · לפי הדגם' : ''); }
+function degTxt(c) { return c.lv ? c.lv + (+c.year > 2026 ? ' · לפי 2026' : '') : c.dg ? 'עוד לא ברשימה שלהם' : c.pre || !c.road ? 'יופיע אחרי העלייה לכביש' : 'לא נמצא ברישום'; }
 function trimHit(t) { return TRIMS.filter(function (x) { return x[1].test(t || ''); })[0] || null; }
 function trimHe(k) { return TRIMS.filter(function (x) { return x[0] === k; })[0][2]; }
 function specKey(m) { m = norm(m); var k = carKey(m), hy = /היבריד|hybrid|(^|\s)hev/i.test(m); return k === 'tucson' ? (/פלאג|plug|phev/i.test(m) ? 'tucsonp' : hy ? 'tucson' : '') : k === 'kona' ? (hy ? 'kona' : '') : k || ''; }
@@ -774,7 +788,7 @@ class Component extends DCLogic {
   }
   paint() { super.paint(); this.trail(); }
   sheet() { var s = this.state; return ['cf', 'photo', 'ask', 'newCode', 'user', 'msg', 'many', 'callBr', 'add', 'rm', 'mail', 'nr', 'req', 'note', 'roadO', 'plO', 'info'].filter(function (k) { return s[k]; })[0] || ''; }
-  depth() { var s = this.state; if (!s.me || !s.scr) return 0; return (['quick', 'car', 'list', 'staff', 'arc'].indexOf(s.scr) > -1 || (s.scr === 'all' && s.selKey) ? 2 : s.scr === 'cust' ? 3 : s.scr === 'home' || s.scr === 'area' ? 0 : 1) + (this.sheet() ? 1 : 0); }
+  depth() { var s = this.state; if (!s.me || !s.scr) return 0; return (['quick', 'car', 'list', 'staff', 'arc'].indexOf(s.scr) > -1 || (s.scr === 'all' && s.selKey) ? 2 : s.scr === 'cust' || s.scr === 'vs' ? 3 : s.scr === 'home' || s.scr === 'area' ? 0 : 1) + (this.sheet() ? 1 : 0); }
   trail() { if (!window.SHELL || this.pop) return; var d = this.depth(); while (this.hd < d) window.history.pushState({ d: ++this.hd }, ''); if (this.hd > d) { this.pop = true; window.history.go(d - this.hd); } }
   onPop(e) { var s = this, k; s.hd = (e.state && e.state.d) || 0; if (s.pop) { s.pop = false; s.trail(); return; } if (!s.state.me || s.state.busy) { s.trail(); return; }
     if (k = s.sheet()) { if (['cf', 'photo', 'ask', 'info', 'roadO', 'plO', 'callBr'].indexOf(k) > -1) { var o = { waMode: false }; if (k === 'info' || k === 'roadO' || k === 'plO') o.f = {}; o[k] = k === 'photo' || k === 'callBr' ? '' : null; s.setState(o); } else s.setState({ newCode: null, user: null, msg: null, many: null, add: false, rm: false, mail: '', nr: null, req: false, note: false, img: '', f: {} }); }
@@ -794,7 +808,16 @@ class Component extends DCLogic {
         var f = Object.assign({}, s.state.f), set = {}; ['model', 'trim', 'color', 'year', 'road'].forEach(function (k) { if (r.hit[k] && !String(f[k] || '').trim()) f[k] = set[k] = r.hit[k]; }); s.setState({ f: f, addPre: f.road ? false : s.state.addPre, gv: { p: p, st: 'hit', hit: r.hit, set: set } });
       }, function () { if (on()) s.setState({ gv: null }); }); }, p.length === 8 ? 0 : 900);
   }
-  run(fn, args) { return new Promise(function (ok, no) { if (window.MOCK) { window.MOCK(fn, args).then(ok, no); return; } if (window.SHELL) { window.SHELL.call(fn, args).then(ok, no); return; } var r = google.script.run.withSuccessHandler(ok).withFailureHandler(no); r[fn].apply(r, args); }); }
+  run(fn, args) { var s = this; return s.run0(fn, args).catch(function (e) { if (fn !== 'apiErr') s.oops({ apiState: 'טעינה', apiLogin: 'כניסה', apiPhoto: 'תמונה', apiFind: 'חיפוש מספר' }[fn] || 'שמירה ' + args[1], e); throw e; }); }
+  run0(fn, args) { return new Promise(function (ok, no) { if (window.MOCK) { window.MOCK(fn, args).then(ok, no); return; } if (window.SHELL) { window.SHELL.call(fn, args).then(ok, no); return; } var r = google.script.run.withSuccessHandler(ok).withFailureHandler(no); r[fn].apply(r, args); }); }
+  oops(w, e) {
+    try {
+      var s = this, m = String((e && (e.message || e.name)) || e || '').replace(/\d{5,}/g, '#').slice(0, 300), k = w + m, K = s.oK = s.oK || {}, q = JSON.parse(ls('dcErr') || '[]'), v = document.querySelector('meta[name=dcv]');
+      if (!m || /^Script error|ResizeObserver loop/.test(m) || Date.now() - K[k] < 36e5 || q.length > 7) return; K[k] = Date.now();
+      q.push({ t: Date.now(), w: w, m: m, c: 'מסך ' + (s.state.scr || 'כניסה') + ' · גרסה ' + (v ? v.content : '-') + ' · ' + (/iPhone|iPad|Android|Mac|Windows/.exec(navigator.userAgent) || ['?'])[0] }); ls('dcErr', JSON.stringify(q)); clearTimeout(s.oT); s.oT = setTimeout(function () { s.oopGo(); }, 3000);
+    } catch (x) {}
+  }
+  oopGo() { var s = this, v = ls('dcErr'), n; if (!v || !s.tok || s.oB) return; try { v = JSON.parse(v); } catch (e) { ls('dcErr', ''); return; } n = v.length; s.oB = true; s.run('apiErr', [s.tok, v]).then(function (r) { s.oB = false; if (r && r.ok) { v = JSON.parse(ls('dcErr') || '[]').slice(n); ls('dcErr', v.length ? JSON.stringify(v) : ''); } }, function () { s.oB = false; }); }
   post(m) { if (window.SHELL) { window.SHELL.msg(m); return; } if (window.top !== window) try { window.top.postMessage(m, WRAP); } catch (e) {} }
   boot() {
     var s = this, t = ls('dcTok'), c = null; try { c = JSON.parse(ls('dcState') || (window.SHELL && ls('dcCache')) || 'null'); } catch (e) {}
@@ -816,16 +839,16 @@ class Component extends DCLogic {
     if (!old) { if (d.at && this.lastAt && d.at < this.lastAt) return; this.lastAt = d.at || 0; this.raw = JSON.stringify(d); }
     if ((this.pend || []).length) { d = JSON.parse(old ? JSON.stringify(d) : this.raw); this.pend.forEach(function (p) { p.fix(d); }); }
     else if (s0.lost.length) d = JSON.parse(old ? JSON.stringify(d) : this.raw);
-    TODAY = un(d.today) || new Date(); if (old) { var n = new Date(); TODAY = new Date(n.getFullYear(), n.getMonth(), n.getDate()); d.hour = n.getHours(); } BR = d.br; s0.over(d); var o = {}, s = this; ['me', 'cars', 'hist', 'km', 'reqs', 'mem', 'sent', 'cap', 'credit', 'hour', 'opsErr', 'tick'].forEach(function (k) { o[k] = d[k]; }); o.staff = d.staff || []; o.spec = d.spec || null; o.stale = !!old;
+    TODAY = un(d.today) || new Date(); if (old) { var n = new Date(); TODAY = new Date(n.getFullYear(), n.getMonth(), n.getDate()); d.hour = n.getHours(); } BR = d.br; s0.over(d); var o = {}, s = this; ['me', 'cars', 'hist', 'km', 'reqs', 'mem', 'sent', 'cap', 'credit', 'hour', 'opsErr', 'tick'].forEach(function (k) { o[k] = d[k]; }); o.staff = d.staff || []; o.spec = d.spec || null; o.cmp = d.cmp || null; o.stale = !!old;
     if (!s.state.scr) { o.scr = HOME[d.me.role === 'opm' ? 'mgr' : d.me.role]; o.prev = o.scr; var bk = window.SHELL && SHELL.back && SHELL.back(); if (bk && bk.scr) Object.assign(o, bk); } s.setState(o);
     if (!old) { s.at = Date.now(); ls('dcState', s.raw); s.post({ dc: 'save', c: JSON.parse(s.raw) }); s.post({ dc: 'push', key: d.push.key, on: d.push.on }); }
   }
   load(full, first, quiet) {
     var s = this, q = s.seq = (s.seq || 0) + 1; if (s.state.me) s.setState({ stale: true });
-    return s.run('apiState', [s.tok, !!full, !!first]).then(function (r) { if (q !== s.seq) return; if (r.code) { s.out(); return; } if (!r.ok) { if (!quiet) s.fail(r.err); return; } s.take(r.state); if (r.state.old && !full) s.load(true); else s.setState({ stale: false }); s.resend(); }, function () { if (q === s.seq && !quiet) s.fail('אין חיבור כרגע'); });
+    return s.run('apiState', [s.tok, !!full, !!first]).then(function (r) { if (q !== s.seq) return; if (r.code) { s.out(); return; } if (!r.ok) { if (!quiet) s.fail(r.err); return; } s.take(r.state); if (r.state.old && !full) s.load(true); else s.setState({ stale: false }); s.resend(); s.oopGo(); }, function () { if (q === s.seq && !quiet) s.fail('אין חיבור כרגע'); });
   }
   fail(m) { this.say(this.state.me ? m + '. מוצג המידע האחרון' : m); if (!this.state.me) { var s = this; setTimeout(function () { s.load(); }, 5000); } }
-  out() { this.tok = ''; this.raw = null; this.lastAt = 0; this.pend = []; ls('dcTok', ''); ls('dcState', ''); ls('dcMany', ''); this.post({ dc: 'logout' }); this.setState({ me: null, scr: '', needLogin: true, busy: false, code: '', loginErr: 'הקוד הוחלף. צריך להיכנס שוב' }); }
+  out() { this.tok = ''; this.raw = null; this.lastAt = 0; this.pend = []; ls('dcTok', ''); ls('dcState', ''); ls('dcMany', ''); ls('dcErr', ''); this.post({ dc: 'logout' }); this.setState({ me: null, scr: '', needLogin: true, busy: false, code: '', loginErr: 'הקוד הוחלף. צריך להיכנס שוב' }); }
   login() {
     var s = this, c = np(s.state.code); if (s.state.busy) return; if (c.length !== 8) { s.setState({ loginErr: 'הקוד הוא 8 ספרות' }); return; } s.setState({ busy: true, loginErr: '' });
     s.run('apiLogin', [c]).then(function (r) { if (!r.ok) { s.setState({ busy: false, loginErr: r.err }); return; } s.tok = r.tok; ls('dcTok', r.tok); s.setState({ busy: false, needLogin: false, code: '' }); s.post({ dc: 'login', tok: r.tok }); s.take(r.state); s.load(false, true); }, function () { s.setState({ busy: false, loginErr: 'אין חיבור. נסו שוב' }); });
@@ -949,17 +972,28 @@ class Component extends DCLogic {
       : cars.map(function (c) { return fam(c.model); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (m) { var cs = cars.filter(function (c) { return fam(c.model) === m; }), nb = cs.map(function (c) { return c.br; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length; return { label: m, n: cs.length, has: true, none: false, pic: picOf(m), bg: stage('blue', 68), sub: nb === 1 ? 'בסניף אחד' : 'ב-' + nb + ' סניפים', subS: 'font-size: 14px; font-weight: 700', go: function () { self.setState({ selKey: m, fModel: '', fTrim: '', fColor: '' }); top(); } }; }).sort(function (a, b) { return b.n - a.n; });
     var navDefs = isArea ? [['area', 'בית'], ['all', 'כל הארץ'], ['reqs', 'בקשות'], ['hist', 'היסטוריה']] : [['home', 'בית'], ['mine', 'הרכבים שלי'], ['all', 'כל הארץ'], ['reqs', 'בקשות'], ['hist', 'היסטוריה']];
     if (role === 'worker') navDefs = navDefs.slice(0, 4);
-    var tab = function (k) { return k === 'quick' ? 'home' : k === 'list' ? s.from || HOME[role] : k === 'staff' ? HOME[role] : k === 'arc' ? 'hist' : k; }, cur = s.scr === 'car' || s.scr === 'cust' ? tab(s.prev) : tab(s.scr);
+    var tab = function (k) { return k === 'quick' ? 'home' : k === 'list' ? s.from || HOME[role] : k === 'staff' ? HOME[role] : k === 'arc' ? 'hist' : k; }, cur = s.scr === 'car' || s.scr === 'cust' || s.scr === 'vs' ? tab(s.prev) : tab(s.scr);
     var nav = navDefs.map(function (n) { var k = n[0], on = cur === k; return { iHome: k === 'home' || k === 'area', iCar: k === 'mine', iMap: k === 'all', iSwap: k === 'reqs', iClock: k === 'hist', label: n[1], go: function () { self.setState({ selKey: '', histQ: '' }); go(k)(); }, style: 'flex: 1; min-width: 0; border-radius: 16px; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; white-space: nowrap; border: 1.5px solid ' + (on ? '#3E8F86; background: #17403F; color: #8FE8D8; font-weight: 800' : 'transparent; background: transparent; color: #B4C2CC; font-weight: 600') }; });
-    var HB = { worker: ['#35607F', '#0F1D29'], mgr: ['#2A56A8', '#0B1B3A'], area: ['#6236B8', '#1C0F3D'] }[role], csp = specOf(s.spec, car), sc = s.scr === 'cust' && !csp ? 'car' : s.scr, sel = sc === 'all' && selKey && !q;
-    var H = sc === 'home' || sc === 'area' ? [hi + me.split(' ')[0], isArea ? live.length + ' סניפים · ' + cars.length + ' רכבים' : my] : sc === 'mine' ? ['הרכבים שלי', mine.length + ' · ' + my] : sc === 'quick' ? ['עדכון ק״מ מהיר', mine.length === 1 ? 'רכב אחד' : mine.length + ' רכבים'] : sel ? [selKey, selBase.filter(selF).length === 1 ? 'רכב אחד' : selBase.filter(selF).length + ' רכבים'] : sc === 'all' ? ['כל הארץ', cars.length + ' רכבים'] : sc === 'car' ? [car.model, car.br] : sc === 'cust' ? [csp.M.n, trimHe(csp.T.k) + (car.year ? ' · ' + car.year : '')] : sc === 'arc' ? [arc.model, 'זוכה · ' + arc.br] : sc === 'hist' ? ['היסטוריה', isArea ? '' : my] : sc === 'reqs' ? [role === 'worker' ? 'הבקשות שלי' : 'בקשות', isArea ? 'כל הסניפים' : my] : sc === 'staff' ? ['עובדים וקודים', isArea ? s.staff.length + ' עובדים' : my] : isBr ? [bn, bCars.length + ' · ' + mgrOf(bn)] : [DEF[lst][5] || DEF[lst][0], listCars.length === 1 ? 'רכב אחד' : listCars.length + ' רכבים'];
+    var HB = { worker: ['#35607F', '#0F1D29'], mgr: ['#2A56A8', '#0B1B3A'], area: ['#6236B8', '#1C0F3D'] }[role], csp = specOf(s.spec, car), vsL = (csp && s.cmp && s.cmp.m[csp.k] || {})[csp && csp.T.k] || null, sc = (s.scr === 'cust' && !csp) || (s.scr === 'vs' && !vsL) ? 'car' : s.scr, sel = sc === 'all' && selKey && !q;
+    var H = sc === 'home' || sc === 'area' ? [hi + me.split(' ')[0], isArea ? live.length + ' סניפים · ' + cars.length + ' רכבים' : my] : sc === 'mine' ? ['הרכבים שלי', mine.length + ' · ' + my] : sc === 'quick' ? ['עדכון ק״מ מהיר', mine.length === 1 ? 'רכב אחד' : mine.length + ' רכבים'] : sel ? [selKey, selBase.filter(selF).length === 1 ? 'רכב אחד' : selBase.filter(selF).length + ' רכבים'] : sc === 'all' ? ['כל הארץ', cars.length + ' רכבים'] : sc === 'car' ? [car.model, car.br] : sc === 'cust' ? [csp.M.n, trimHe(csp.T.k) + (car.year ? ' · ' + car.year : '')] : sc === 'vs' ? [csp.M.n + ' ' + trimHe(csp.T.k), 'השוואה למתחרים'] : sc === 'arc' ? [arc.model, 'זוכה · ' + arc.br] : sc === 'hist' ? ['היסטוריה', isArea ? '' : my] : sc === 'reqs' ? [role === 'worker' ? 'הבקשות שלי' : 'בקשות', isArea ? 'כל הסניפים' : my] : sc === 'staff' ? ['עובדים וקודים', isArea ? s.staff.length + ' עובדים' : my] : isBr ? [bn, bCars.length + ' · ' + mgrOf(bn)] : [DEF[lst][5] || DEF[lst][0], listCars.length === 1 ? 'רכב אחד' : listCars.length + ' רכבים'];
     var cs = {}; if (csp) (function () {   // המסך שמראים ללקוח: בלי קוד, ק״מ, מספר רכב או סניף
       var F = csp.M.F.concat(csp.T.c || []), all = !!s.csAll || csp.eq.length <= 10, N = csp.N, inN = N ? cars.filter(function (c) { var x = specOf(s.spec, c); return x && x.k === csp.k && x.T.k === N.k; }).length : 0, ch = function (t) { return { t: t }; };
       cs = { price: fmt(csp.T.p), pic: car.pic, facts: F.map(function (x, i) { return { v: x[0], l: x[1], s: 'background: #EFF4FF; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column' + (F.length % 2 && i === F.length - 1 ? '; grid-column: 1 / -1' : '') }; }), eq: (all ? csp.eq : csp.eq.slice(0, 9)).map(ch), more: !all, moreT: 'עוד ' + (csp.eq.length - 9), moreGo: function () { self.setState({ csAll: true }); },
         next: !!N, nextT: N ? trimHe(N.k) + ', עוד ' + fmt(Math.round((N.p - csp.T.p) / 10) * 10) + ' ₪, מוסיף' : '', nextEq: N ? N.f.map(bare).map(ch) : [], nextHas: inN > 0, nextNo: !!N && !inN, nextB: inN === 1 ? 'יש אחד להראות. איפה?' : 'יש ' + inN + ' להראות. איפה?', nextGo: function () { self.setState({ scr: 'all', selKey: '', q: csp.M.n + ' ' + trimHe(N.k) }); top(); }, at: 'המחיר והנתונים מהאתר של יונדאי כלמוביל, ' + s.spec.at + '. צריכה וטווח לפי בדיקות מעבדה.' };
     })();
-    var hBack = ['quick', 'car', 'cust', 'list', 'staff', 'arc'].indexOf(sc) > -1 || !!sel;
-    var back = function () { if (sel) { self.setState({ selKey: '' }); return; } if (sc === 'cust') { self.setState({ scr: 'car' }); top(); return; } if (sc === 'car') { self.setState({ scr: s.prev, f: {}, info: false }); return; } go(sc === 'quick' ? 'home' : sc === 'staff' ? HOME[role] : sc === 'arc' ? 'hist' : s.from || HOME[role])(); };
+    var vs = {}; if (vsL) (function () {   // לעובד בלבד. כל התוכן מגיע מהשרת, ורק למי שמורשה
+      var C = s.cmp, i = vsL[s.vsI] ? s.vsI : 0, V = vsL[i], R = C.r[V.r], U = C.us[csp.k], P = csp.T.p, F = csp.M.F.concat(csp.T.c || []), rows = [];
+      var our = function (l) { var x = F.filter(function (y) { return y[1] === l; })[0]; return x ? parseFloat(x[0].replace(/[^\d.]/g, '')) || 0 : 0; }, cell = function (on, c) { return 'padding: 8px 6px; border-radius: 12px; text-align: center; font-size: 14.5px; line-height: 1.25; font-weight: ' + (on ? '800; ' + c : '600; background: #F4F6F8; color: #33424E'); };
+      var add = function (l, a, b, w) { rows.push({ l: l, a: a, b: b, as: cell(w > 0, 'background: #E4F6EC; color: #15703B'), bs: cell(w < 0, 'background: #FFF0D9; color: #8A4B08') }); }, num = function (l, a, b, up, f) { if (a && b) add(l, f ? f(a) : String(a), f ? f(b) : String(b), a === b ? 0 : (a > b) === up ? 1 : -1); };
+      var fu = our('ל-100 ק״מ'); add('מחיר', fmt(P) + ' ₪', fmt(R.p) + ' ₪', Math.abs(P - R.p) < 500 ? 0 : P < R.p ? 1 : -1);   // הפרש של כמה שקלים הוא לא יתרון
+      add('אחריות על הרכב', U.w, R.w || 'לא ידוע', R.w ? 1 : 0); add('אחריות על הסוללה', U.b, R.b || 'לא ידוע', R.b ? 1 : 0); num('בטיחות, עד 8', U.s, R.s, true); num('ליטר ל-100 ק״מ', fu, R.f, false, function (n) { return n.toFixed(1); }); num('טווח חשמלי בק״מ', our('טווח חשמלי'), R.e, true); num('תא מטען בליטר', our('תא מטען'), R.v, true); num('כוחות סוס', our('כוחות סוס'), R.h, true);
+      var d = P - R.p, T = { d: fmt(Math.abs(d)), fd: String(Math.round((fu - R.f) * 10) / 10), L: String(Math.round((fu - R.f) * 150)), s: String(R.s), us: String(U.s) }; csp.M.T.forEach(function (t) { T[t.k] = fmt(t.p); });
+      var ok = { c: d >= 500, e: d <= -500, f: R.f > 0 && fu > R.f, s: U.s > R.s }, q = V.q.filter(function (x) { return (!x[2] || ok[x[2]]) && !(x[1].match(/\{(\w+)\}/g) || []).some(function (k) { return !T[k.slice(1, -1)]; }); }).map(function (x) { return { q: '״' + x[0] + '״', a: x[1].replace(/\{(\w+)\}/g, function (m, k) { return T[k]; }) }; });
+      var note = [R.i, R.s < 8 && R.i8].filter(Boolean).map(function (t) { return { t: t }; });
+      vs = { many: vsL.length > 1, chips: vsL.map(function (x, j) { return { label: C.r[x.r].c, style: chipS(j === i), pick: set({ vsI: j }) }; }), n: R.n, us: trimHe(csp.T.k), them: R.t, rows: rows, note: note, noteOn: note.length > 0, has: V.a.map(function (t) { return { t: t }; }), hasOn: V.a.length > 0, q: q, qOn: q.length > 0, co: C.co.map(function (t) { return { t: t }; }), at: 'מחיר ורמת בטיחות שלהם: משרד התחבורה, ' + C.at + '. מפרט ואחריות: מהאתרים הרשמיים, ' + C.spec + '.' };
+    })();
+    var hBack = ['quick', 'car', 'cust', 'vs', 'list', 'staff', 'arc'].indexOf(sc) > -1 || !!sel;
+    var back = function () { if (sel) { self.setState({ selKey: '' }); return; } if (sc === 'cust' || sc === 'vs') { self.setState({ scr: 'car' }); top(); return; } if (sc === 'car') { self.setState({ scr: s.prev, f: {}, info: false }); return; } go(sc === 'quick' ? 'home' : sc === 'staff' ? HOME[role] : sc === 'arc' ? 'hist' : s.from || HOME[role])(); };
 
     var waGo = function (m) { var p = np(m.tel), t = 'היי ' + String(m.n).split(' ')[0] + ', ' + (bProb.length === 1 ? 'רכב הדגמה אחד מחכה' : bProb.length + ' רכבי הדגמה מחכים') + ' לטיפול ב' + bn + ':\n' + bProb.map(function (c) { return '• ' + c.model + ' ' + c.plate + ' – ' + c.tags.map(function (x) { return x.t; }).join(', '); }).join('\n') + '\n\nהאפליקציה: ' + APPURL; window.open('https://wa.me/' + (p ? p.replace(/^0/, '972') : '') + '?text=' + encodeURIComponent(t), '_blank'); };
     var mayBack = function (c) { return !!c.home && (isArea || (role === 'mgr' && (c.br === my || c.home === my))); }, dueT = function (c) { var d = pd(c.due); return !d ? '' : d < TODAY ? 'היה צריך לחזור ' + sd(d) : 'חוזר ' + sd(d); };
@@ -996,7 +1030,7 @@ class Component extends DCLogic {
       headStyle: 'flex: none; display: flex; align-items: center; gap: 10px; min-height: 58px; box-sizing: border-box; padding: 7px 14px; color: #FFFFFF; background: radial-gradient(95% 95% at 42% 105%, ' + HB[0] + ', transparent 80%), ' + HB[1],
       mainStyle: 'flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 10px',
       hTitle: H[0], hSub: H[1], hBack: hBack, hLogo: !hBack, hCall: sc === 'list' && isBr && isArea, back: back, callMgr: call(bn), nav: nav, myBranch: my,
-      isHome: sc === 'home', isMineList: sc === 'mine', isQuick: sc === 'quick', isArea: sc === 'area', isAll: sc === 'all', isCar: sc === 'car', isCust: sc === 'cust', isHist: sc === 'hist', isArc: sc === 'arc', isReqs: sc === 'reqs', isBranch: sc === 'list' && isBr, isList: sc === 'list' && !isBr, isStaff: sc === 'staff', isMgr: role === 'mgr', isAreaRole: isArea,
+      isHome: sc === 'home', isMineList: sc === 'mine', isQuick: sc === 'quick', isArea: sc === 'area', isAll: sc === 'all', isCar: sc === 'car', isCust: sc === 'cust', isVs: sc === 'vs', vsOn: !!vsL, vsGo: function () { self.setState({ scr: 'vs', vsI: 0 }); top(); }, vs: vs, isHist: sc === 'hist', isArc: sc === 'arc', isReqs: sc === 'reqs', isBranch: sc === 'list' && isBr, isList: sc === 'list' && !isBr, isStaff: sc === 'staff', isMgr: role === 'mgr', isAreaRole: isArea,
       csOn: !!csp, csGo: function () { self.setState({ scr: 'cust', csAll: false }); top(); }, csWhyOn: !!s.spec && !csp && !!car.id, csWhy: !specKey(car.model) && /טוסון|קונה/.test(car.model) ? 'אין מחיר ואבזור: בשם הדגם חסר ' + (/טוסון/.test(car.model) ? 'היברידי או פלאג אין' : 'היברידי או חשמלית') : 'אין מחיר ואבזור: רמת הגימור הזאת לא מופיעה באתר', cs: cs, qHint: s.spec ? 'חיפוש: דגם, צבע, מספר או גג שמש' : 'חיפוש: דגם, גימור, צבע או מספר',
       bgUpd: stage('blue', 53), bgCar: stage('blue', 72), bgArc: stage('slate', 72),
       hasLeft: left.length > 0, noLeft: !left.length, leftCount: left.length, leftWord: left.length === 1 ? 'רכב לעדכון' : 'רכבים לעדכון', leftTag: leftNever ? (leftNever === 1 ? 'אחד בלי שום עדכון' : leftNever + ' בלי שום עדכון') : 'יותר מ-14 ימים', leftPic: (left[0] || mine[0] || { pic: NOPIC }).pic,
@@ -1021,7 +1055,7 @@ class Component extends DCLogic {
       plOpen: !!s.plO, plGo: function () { self.setState({ plO: { id: car.id, was: np(car.plate), p: '', st: '' }, info: false, f: {} }); }, npOn: function (e) { setF({ np: e.target.value }); self.findP(e.target.value); }, npV: s.f.np || '', plMsg: plM.t, plMsgS: 'border-radius: 14px; padding: 11px 12px; font-size: 14.5px; font-weight: 800; line-height: 1.4; ' + plM.s, plMsgOn: !!plM.t,
       plSave: function () { var p = np(F('np')); if (p.length < 7 || p.length > 8) { self.say('מספר רכב הוא 7 או 8 ספרות'); return; } if (p === np(car.plate)) { self.say('זה כבר המספר שרשום'); return; } if (plDup) { self.say('המספר כבר קיים ב' + plDup.br); return; } act('plate', { id: car.id, plate: p }, closed); },
       canCredit: CR && isArea, noCredit: CR && !isArea, creditSave: function () { var d = un(F('cr')); if (!d) { self.say('בחרו תאריך'); return; } act('credit', { id: car.id, date: F('cr') }, { f: {} }); },
-      carRows: [kv('רמת גימור', car.trim), kv('שנת דגם', car.year || 'לא הוזן', car.year ? '' : 'color: #8A4B08'), kv('צבע', car.color || 'לא הוזן', car.color ? '' : 'color: #8A4B08'), kv('קוד הרכב', car.code)].concat(s.spec && car.id ? [kv('קוד דגם', degTxt(car), car.dg ? '' : 'color: #5B6B7F')] : []).concat([kv('תאריך הגעה', car.arrD ? ds(car.arrD) + ' · ' + dd(car.arrD, TODAY) + ' ימים אצלנו' : 'לא הוזן'), kv('הרכב הגיע', car.ok || 'לא צוין', okC(car.ok))]).concat(car.cond ? [kv('הערות מצב', car.cond)] : []).concat([kv('ק״מ קודם', car.prev != null ? fmt(car.prev) : '—')]),
+      carRows: [kv('רמת גימור', car.trim), kv('שנת דגם', car.year || 'לא הוזן', car.year ? '' : 'color: #8A4B08'), kv('צבע', car.color || 'לא הוזן', car.color ? '' : 'color: #8A4B08'), kv('קוד הרכב', car.code)].concat(s.spec && car.id ? [kv('קוד לוי יצחק', degTxt(car), car.lv ? '' : 'color: #5B6B7F')] : []).concat([kv('תאריך הגעה', car.arrD ? ds(car.arrD) + ' · ' + dd(car.arrD, TODAY) + ' ימים אצלנו' : 'לא הוזן'), kv('הרכב הגיע', car.ok || 'לא צוין', okC(car.ok))]).concat(car.cond ? [kv('הערות מצב', car.cond)] : []).concat([kv('ק״מ קודם', car.prev != null ? fmt(car.prev) : '—')]),
       infoOpen: !!s.info, infoCan: mayEdit && !s.info, infoFull: !car.ops, opsNote: !!car.ops && mayEdit, mayEdit: mayEdit, infoClose: set({ info: false, f: {} }), infoEdit: function () { self.setState(infoF(car)); }, infoFix: !car.ops && role !== 'worker',
       infoSave: function () { act('info', Object.assign(!car.ops && role !== 'worker' ? { plate: F('plate'), model: F('model'), trim: F('trim') } : {}, { id: car.id, arr: F('arr'), road: F('road'), ok: s.okv, cond: [String(F('cond') || '').trim(), car.condX].filter(Boolean).join(' '), color: F('color'), year: F('year'), code: F('code') }), { info: false, f: {} }); },
       okOn: set({ okv: 'תקין' }), okOff: set({ okv: 'לא תקין' }), okS: tg(s.okv === 'תקין', '#15803D'), badS: tg(s.okv === 'לא תקין', '#B91C1C'),
@@ -1083,7 +1117,10 @@ class Component extends DCLogic {
   }
 }
 
-var APPX = new Component(); APPX.draw = RT.mount(document.getElementById('tpl').innerHTML, document.getElementById('root')); APPX.paint(); APPX.boot();
+var APPX = new Component();
+window.addEventListener('error', function (e) { if (e && e.message) APPX.oops('מסך', e.message + ' @' + (e.lineno || 0) + ':' + (e.colno || 0)); });
+window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; if (r && r.message) APPX.oops('מסך', r.message + ' ' + String(r.stack || '').split('\n').slice(0, 2).join(' ').slice(0, 160)); });
+APPX.draw = RT.mount(document.getElementById('tpl').innerHTML, document.getElementById('root')); APPX.paint(); APPX.boot();
 </script>
 </body>
 </html>

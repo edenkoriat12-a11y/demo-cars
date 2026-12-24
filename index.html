@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="dcv" content="28">
+<meta name="dcv" content="29">
 <title>רכבי הדגמות ארצי</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -306,7 +306,7 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
       <img src="{{car.pic}}" alt="{{car.model}}" class="car">
     </div>
   </section>
-  <sc-if value="{{csOn}}"><button onClick="{{csGo}}" class="bpri" style="flex: none; min-height: 58px; font-size: 18.5px">👋 לקוח ליד הרכב</button></sc-if><sc-if value="{{csWhyOn}}"><span class="s" style="text-align: center">{{csWhy}}</span></sc-if>
+  <sc-if value="{{csOn}}"><button onClick="{{csGo}}" class="bpri" style="flex: none; min-height: 66px; font-size: 19px; line-height: 1.25">מחיר ואבזור<span style="display: block; font-size: 14.5px; font-weight: 500; margin-top: 2px">מסך להראות ללקוח</span></button></sc-if><sc-if value="{{csWhyOn}}"><span class="s" style="text-align: center">{{csWhy}}</span></sc-if>
   <section class="card">
     <span style="height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; display: block"><span style="{{car.barStyle}}"></span></span>
     <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span style="{{car.capS}}">{{car.capLeft}}</span><span style="{{car.ageStyle}}">{{car.updText}}</span></div>
@@ -997,7 +997,7 @@ class Component extends DCLogic {
       mainStyle: 'flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 10px',
       hTitle: H[0], hSub: H[1], hBack: hBack, hLogo: !hBack, hCall: sc === 'list' && isBr && isArea, back: back, callMgr: call(bn), nav: nav, myBranch: my,
       isHome: sc === 'home', isMineList: sc === 'mine', isQuick: sc === 'quick', isArea: sc === 'area', isAll: sc === 'all', isCar: sc === 'car', isCust: sc === 'cust', isHist: sc === 'hist', isArc: sc === 'arc', isReqs: sc === 'reqs', isBranch: sc === 'list' && isBr, isList: sc === 'list' && !isBr, isStaff: sc === 'staff', isMgr: role === 'mgr', isAreaRole: isArea,
-      csOn: !!csp, csGo: function () { self.setState({ scr: 'cust', csAll: false }); top(); }, csWhyOn: !!s.spec && !csp && !!car.id, csWhy: !specKey(car.model) && /טוסון|קונה/.test(car.model) ? 'אין מסך ללקוח: בשם הדגם חסר ' + (/טוסון/.test(car.model) ? 'היברידי או פלאג אין' : 'היברידי או חשמלית') : 'אין מסך ללקוח: רמת הגימור הזאת לא מופיעה באתר', cs: cs, qHint: s.spec ? 'חיפוש: דגם, צבע, מספר או גג שמש' : 'חיפוש: דגם, גימור, צבע או מספר',
+      csOn: !!csp, csGo: function () { self.setState({ scr: 'cust', csAll: false }); top(); }, csWhyOn: !!s.spec && !csp && !!car.id, csWhy: !specKey(car.model) && /טוסון|קונה/.test(car.model) ? 'אין מחיר ואבזור: בשם הדגם חסר ' + (/טוסון/.test(car.model) ? 'היברידי או פלאג אין' : 'היברידי או חשמלית') : 'אין מחיר ואבזור: רמת הגימור הזאת לא מופיעה באתר', cs: cs, qHint: s.spec ? 'חיפוש: דגם, צבע, מספר או גג שמש' : 'חיפוש: דגם, גימור, צבע או מספר',
       bgUpd: stage('blue', 53), bgCar: stage('blue', 72), bgArc: stage('slate', 72),
       hasLeft: left.length > 0, noLeft: !left.length, leftCount: left.length, leftWord: left.length === 1 ? 'רכב לעדכון' : 'רכבים לעדכון', leftTag: leftNever ? (leftNever === 1 ? 'אחד בלי שום עדכון' : leftNever + ' בלי שום עדכון') : 'יותר מ-14 ימים', leftPic: (left[0] || mine[0] || { pic: NOPIC }).pic,
       painG: 'display: grid; grid-template-columns: repeat(' + (CR ? 2 : 1) + ', minmax(0, 1fr)); gap: 10px', crOn: CR, crOff: !CR, outT: CR ? 'זיכוי / הרכב נאסף' : 'הרכב נאסף', rmT: CR ? 'זיכוי ' + car.model : car.model + ' נאסף', rmD: CR ? 'תאריך זיכוי' : 'מתי נאסף', rmB: CR ? 'אישור זיכוי' : 'אישור, הרכב נאסף', opsNoteT: CR ? 'ק״מ, מפתחות וזיכוי של הרכב הזה מתעדכנים במרכז תפעול.' : 'ק״מ ומפתחות של הרכב הזה מתעדכנים במרכז תפעול.',

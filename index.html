@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="dcv" content="27">
+<meta name="dcv" content="28">
 <title>רכבי הדגמות ארצי</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -694,6 +694,7 @@ function picOf(m, color) {
   return baseOf(h[1]);
 }
 var TRIMS = [['NLINE', /n\s*-?\s*line/i, 'N Line'], ['PREMIUM', /premium|פרימיום/i, 'פרימיום'], ['PRIME', /(^|\s)(prime|פריי?ם)/i, 'פריים'], ['PURE', /pure|פיור/i, 'פיור'], ['ULTIMATE', /ultimate|אולטי?מי?יי?ט/i, 'אולטימייט'], ['ULTRA', /ultra|אולטרה/i, 'אולטרה'], ['EXCELLENCE', /excel+ence|אקסל+נס/i, 'אקסלנס'], ['ONE', /(^|\s)one(\s|$)|וואן/i, 'One'], ['ICON', /icon|אייקון/i, 'אייקון'], ['PRO', /(^|\s)(pro|פרו)(\s|$)/i, 'פרו'], ['LUXURY', /luxury|לוקשורי|לקשרי/i, 'לוקשורי'], ['LIMITED', /limited|לימיטד/i, 'לימיטד'], ['CALLIGRAPHY', /calligra|קליגרפי/i, 'קליגרפי'], ['PERFORMANCE', /performance|פרפורמנס/i, 'פרפורמנס'], ['SUPREME', /supreme|סופרים/i, 'סופרים']];
+function degTxt(c) { if (!c.dg) return c.pre || !c.road ? 'יופיע אחרי העלייה לכביש' : 'לא נמצא ברישום'; var a = c.dg.replace(/^~/, '').split('|'); return a[0] + (a[1] ? ' · ' + a[1] : '') + (c.dg[0] === '~' ? ' · לפי הדגם' : ''); }
 function trimHit(t) { return TRIMS.filter(function (x) { return x[1].test(t || ''); })[0] || null; }
 function trimHe(k) { return TRIMS.filter(function (x) { return x[0] === k; })[0][2]; }
 function specKey(m) { m = norm(m); var k = carKey(m), hy = /היבריד|hybrid|(^|\s)hev/i.test(m); return k === 'tucson' ? (/פלאג|plug|phev/i.test(m) ? 'tucsonp' : hy ? 'tucson' : '') : k === 'kona' ? (hy ? 'kona' : '') : k || ''; }
@@ -1020,7 +1021,7 @@ class Component extends DCLogic {
       plOpen: !!s.plO, plGo: function () { self.setState({ plO: { id: car.id, was: np(car.plate), p: '', st: '' }, info: false, f: {} }); }, npOn: function (e) { setF({ np: e.target.value }); self.findP(e.target.value); }, npV: s.f.np || '', plMsg: plM.t, plMsgS: 'border-radius: 14px; padding: 11px 12px; font-size: 14.5px; font-weight: 800; line-height: 1.4; ' + plM.s, plMsgOn: !!plM.t,
       plSave: function () { var p = np(F('np')); if (p.length < 7 || p.length > 8) { self.say('מספר רכב הוא 7 או 8 ספרות'); return; } if (p === np(car.plate)) { self.say('זה כבר המספר שרשום'); return; } if (plDup) { self.say('המספר כבר קיים ב' + plDup.br); return; } act('plate', { id: car.id, plate: p }, closed); },
       canCredit: CR && isArea, noCredit: CR && !isArea, creditSave: function () { var d = un(F('cr')); if (!d) { self.say('בחרו תאריך'); return; } act('credit', { id: car.id, date: F('cr') }, { f: {} }); },
-      carRows: [kv('רמת גימור', car.trim), kv('שנת דגם', car.year || 'לא הוזן', car.year ? '' : 'color: #8A4B08'), kv('צבע', car.color || 'לא הוזן', car.color ? '' : 'color: #8A4B08'), kv('קוד הרכב', car.code), kv('תאריך הגעה', car.arrD ? ds(car.arrD) + ' · ' + dd(car.arrD, TODAY) + ' ימים אצלנו' : 'לא הוזן'), kv('הרכב הגיע', car.ok || 'לא צוין', okC(car.ok))].concat(car.cond ? [kv('הערות מצב', car.cond)] : []).concat([kv('ק״מ קודם', car.prev != null ? fmt(car.prev) : '—')]),
+      carRows: [kv('רמת גימור', car.trim), kv('שנת דגם', car.year || 'לא הוזן', car.year ? '' : 'color: #8A4B08'), kv('צבע', car.color || 'לא הוזן', car.color ? '' : 'color: #8A4B08'), kv('קוד הרכב', car.code)].concat(s.spec && car.id ? [kv('קוד דגם', degTxt(car), car.dg ? '' : 'color: #5B6B7F')] : []).concat([kv('תאריך הגעה', car.arrD ? ds(car.arrD) + ' · ' + dd(car.arrD, TODAY) + ' ימים אצלנו' : 'לא הוזן'), kv('הרכב הגיע', car.ok || 'לא צוין', okC(car.ok))]).concat(car.cond ? [kv('הערות מצב', car.cond)] : []).concat([kv('ק״מ קודם', car.prev != null ? fmt(car.prev) : '—')]),
       infoOpen: !!s.info, infoCan: mayEdit && !s.info, infoFull: !car.ops, opsNote: !!car.ops && mayEdit, mayEdit: mayEdit, infoClose: set({ info: false, f: {} }), infoEdit: function () { self.setState(infoF(car)); }, infoFix: !car.ops && role !== 'worker',
       infoSave: function () { act('info', Object.assign(!car.ops && role !== 'worker' ? { plate: F('plate'), model: F('model'), trim: F('trim') } : {}, { id: car.id, arr: F('arr'), road: F('road'), ok: s.okv, cond: [String(F('cond') || '').trim(), car.condX].filter(Boolean).join(' '), color: F('color'), year: F('year'), code: F('code') }), { info: false, f: {} }); },
       okOn: set({ okv: 'תקין' }), okOff: set({ okv: 'לא תקין' }), okS: tg(s.okv === 'תקין', '#15803D'), badS: tg(s.okv === 'לא תקין', '#B91C1C'),

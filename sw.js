@@ -1,7 +1,14 @@
-// הדף נשמר בטלפון ונפתח מיד. גרסה חדשה יורדת ברקע ומופיעה בפתיחה הבאה. נתונים מהשרת אף פעם לא נשמרים כאן.
-var C = 'dc-shell-1';
+// הדף נשמר בטלפון ונפתח מיד. גרסה חדשה יורדת ברקע, והדף עצמו מתרענן אליה (UP ב-shell.html). נתונים מהשרת אף פעם לא נשמרים כאן.
+var C = 'dc-shell-2', OLD = 'dc-shell-1';
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(C).then(function (c) { return c.add(new Request('./', { cache: 'reload' })); }).catch(function () {})); });
-self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('dc-shell-') === 0 && x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
+// מעבר חד פעמי: טלפון עם הדף הישן, שלא יודע להתרענן לבד, מקבל את החדש כבר בפתיחה הזאת. אם ההורדה נכשלה, נשאר הדף הישן
+self.addEventListener('activate', function (e) { e.waitUntil((async function () {
+  var c = await caches.open(C), ok = await c.match('./'), k = await caches.keys(), was = k.indexOf(OLD) > -1, prev = was && !ok ? await (await caches.open(OLD)).match('./') : null;
+  if (prev) await c.put('./', prev);
+  await Promise.all(k.filter(function (x) { return x.indexOf('dc-shell-') === 0 && x !== C; }).map(function (x) { return caches.delete(x); }));
+  await self.clients.claim();
+  if (was && ok) { var w = await self.clients.matchAll({ type: 'window' }); w.forEach(function (x) { x.navigate(x.url).catch(function () {}); }); }   // בלי await: הרענון מחכה לסוף ההפעלה, וההמתנה לו תוקעת את הדף
+})()); });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || e.request.mode !== 'navigate' || e.request.url.indexOf(self.registration.scope) !== 0) return;
   var net = fetch('./', { cache: 'no-cache' }).then(function (r) { if (!r.ok) return r; var k = r.clone(); return caches.open(C).then(function (c) { return c.put('./', k); }).then(function () { return r; }); });

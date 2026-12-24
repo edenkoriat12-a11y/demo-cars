@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="dcv" content="22">
 <title>רכבי הדגמות ארצי</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -141,7 +142,33 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
   $('py').onclick = function () { asked = true; $('pb').style.display = 'none'; Notification.requestPermission().then(function (p) { if (p === 'granted') return subscribe(); st(p === 'denied' ? 'denied' : 'off'); }).catch(function () { st('off'); }); };
   $('pn').onclick = function () { $('pb').style.display = 'none'; };
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  // חזרה לאותו מסך אחרי רענון של גרסה
+  me.back = function () { try { var b = JSON.parse(sessionStorage.getItem('dcBack') || 'null'); sessionStorage.removeItem('dcBack'); return b && Date.now() - b.t < 30000 ? b.s : null; } catch (e) { return null; } };
   return me; })();
+  // עדכון עצמי: בפתיחה, בחזרה לאפליקציה וכל 10 דקות בודקים אם עלתה גרסה חדשה. מתרעננים רק כשלא באמצע הקלדה, חלון פתוח או שמירה
+  var UP = (function () {
+    var u = { v: +document.querySelector('meta[name=dcv]').content, got: 0, at: 0, quiet: 3000 }, touch = 0;
+    u.busy = function () {
+      var a = window.APPX, x = document.activeElement;
+      return !!(document.hidden || (a && (a.state.busy || (a.pend || []).length)) || document.querySelector('.ov,.sh') || document.getElementById('pb').style.display === 'block' || (x && /INPUT|TEXTAREA|SELECT/.test(x.tagName)) ||
+        Array.prototype.some.call(document.querySelectorAll('#root input,#root textarea'), function (i) { return i.value; }) || Date.now() - touch < u.quiet);
+    };
+    u.go = function () {
+      if (!u.got || u.busy()) return; var k = u.got + '|', l = '', a = window.APPX, s = a && a.state;
+      try { l = localStorage.getItem('dcUp') || ''; if (l.indexOf(k) === 0 && Date.now() - l.slice(k.length) < 6e5) return; localStorage.setItem('dcUp', k + Date.now()); if (s && s.me) sessionStorage.setItem('dcBack', JSON.stringify({ t: Date.now(), s: { scr: s.scr, prev: s.prev, car: s.car, list: s.list, listBr: s.listBr, from: s.from } })); } catch (e) { return; }
+      location.reload();
+    };
+    u.look = function () {
+      if (u.got) return u.go(); if (document.hidden || Date.now() - u.at < 60000) return; u.at = Date.now();
+      return fetch('./', { cache: 'no-cache', credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        var m = /<meta name="dcv" content="(\d+)">/.exec(t); if (!m || +m[1] <= u.v || !/<\/html>\s*$/.test(t)) return;
+        return caches.open('dc-shell-2').then(function (c) { return c.put('./', new Response(t, { headers: { 'content-type': 'text/html; charset=utf-8' } })); }).then(function () { u.got = +m[1]; u.go(); });
+      }).catch(function () {});
+    };
+    ['pointerdown', 'keydown', 'scroll'].forEach(function (n) { document.addEventListener(n, function () { touch = Date.now(); }, { capture: true, passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { touch = 0; u.look(); } });
+    setTimeout(u.look, 1200); setInterval(function () { if (u.got) u.go(); }, 3000); setInterval(u.look, 6e5);
+    return u; })();
 </script>
 <script type="text/x-tpl" id="tpl">
 <div class="app">
@@ -744,7 +771,7 @@ class Component extends DCLogic {
     if ((this.pend || []).length) { d = JSON.parse(old ? JSON.stringify(d) : this.raw); this.pend.forEach(function (p) { p.fix(d); }); }
     else if (s0.lost.length) d = JSON.parse(old ? JSON.stringify(d) : this.raw);
     TODAY = un(d.today) || new Date(); if (old) { var n = new Date(); TODAY = new Date(n.getFullYear(), n.getMonth(), n.getDate()); d.hour = n.getHours(); } BR = d.br; s0.over(d); var o = {}, s = this; ['me', 'cars', 'hist', 'km', 'reqs', 'mem', 'sent', 'cap', 'credit', 'hour', 'opsErr', 'tick'].forEach(function (k) { o[k] = d[k]; }); o.staff = d.staff || []; o.stale = !!old;
-    if (!s.state.scr) { o.scr = HOME[d.me.role === 'opm' ? 'mgr' : d.me.role]; o.prev = o.scr; } s.setState(o);
+    if (!s.state.scr) { o.scr = HOME[d.me.role === 'opm' ? 'mgr' : d.me.role]; o.prev = o.scr; var bk = window.SHELL && SHELL.back && SHELL.back(); if (bk && bk.scr) Object.assign(o, bk); } s.setState(o);
     if (!old) { s.at = Date.now(); ls('dcState', s.raw); s.post({ dc: 'save', c: JSON.parse(s.raw) }); s.post({ dc: 'push', key: d.push.key, on: d.push.on }); }
   }
   load(full, first, quiet) {

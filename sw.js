@@ -10,6 +10,8 @@ self.addEventListener('activate', function (e) { e.waitUntil((async function () 
   if (was && ok) { var w = await self.clients.matchAll({ type: 'window' }); w.forEach(function (x) { x.navigate(x.url).catch(function () {}); }); }   // בלי await: הרענון מחכה לסוף ההפעלה, וההמתנה לו תוקעת את הדף
 })()); });
 self.addEventListener('fetch', function (e) {
+  // תמונות הרכבים: יורדות פעם אחת ונשארות בטלפון
+  if (e.request.method === 'GET' && e.request.url.indexOf(self.registration.scope + 'cars/') === 0) return e.respondWith(caches.open('dc-cars').then(function (c) { return c.match(e.request).then(function (h) { return h || fetch(e.request).then(function (r) { if (r.ok) c.put(e.request, r.clone()).catch(function () {}); return r; }); }); }));
   if (e.request.method !== 'GET' || e.request.mode !== 'navigate' || e.request.url.indexOf(self.registration.scope) !== 0) return;
   var net = fetch('./', { cache: 'no-cache' }).then(function (r) { if (!r.ok) return r; var k = r.clone(); return caches.open(C).then(function (c) { return c.put('./', k); }).then(function () { return r; }); });
   e.respondWith(caches.open(C).then(function (c) { return c.match('./'); }).then(function (hit) { return hit || net; })); e.waitUntil(net.catch(function () {}));

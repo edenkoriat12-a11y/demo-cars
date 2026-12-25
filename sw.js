@@ -13,7 +13,8 @@ self.addEventListener('fetch', function (e) {
   // תמונות הרכבים: יורדות פעם אחת ונשארות בטלפון
   if (e.request.method === 'GET' && e.request.url.indexOf(self.registration.scope + 'cars/') === 0) return e.respondWith(caches.open('dc-cars').then(function (c) { return c.match(e.request).then(function (h) { return h || fetch(e.request).then(function (r) { if (r.ok) c.put(e.request, r.clone()).catch(function () {}); return r; }); }); }));
   if (e.request.method !== 'GET' || e.request.mode !== 'navigate' || e.request.url.indexOf(self.registration.scope) !== 0) return;
-  var net = fetch('./', { cache: 'no-cache' }).then(function (r) { if (!r.ok) return r; var k = r.clone(); return caches.open(C).then(function (c) { return c.put('./', k); }).then(function () { return r; }); });
+  // dc-next קיים רק במכשיר של המנהל הראשי: מקבל את next.html, ואם אין כזה את הדף הרגיל
+  var get = function (u) { return fetch(u, { cache: 'no-cache' }); }, net = caches.has('dc-next').then(function (n) { return n ? get('./next.html').then(function (r) { return r.ok ? r : get('./'); }) : get('./'); }).then(function (r) { if (!r.ok) return r; var k = r.clone(); return caches.open(C).then(function (c) { return c.put('./', k); }).then(function () { return r; }); });
   e.respondWith(caches.open(C).then(function (c) { return c.match('./'); }).then(function (hit) { return hit || net; })); e.waitUntil(net.catch(function () {}));
 });
 self.addEventListener('push', function (e) {

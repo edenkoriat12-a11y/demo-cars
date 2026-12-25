@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="dcv" content="61">
+<meta name="dcv" content="62">
 <title>רכבי הדגמות ארצי</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -175,16 +175,23 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
       try { l = localStorage.getItem('dcUp') || ''; if (l.indexOf(k) === 0 && Date.now() - l.slice(k.length) < 6e5) return; localStorage.setItem('dcUp', k + Date.now()); if (s && s.me) sessionStorage.setItem('dcBack', JSON.stringify({ t: Date.now(), s: { scr: s.scr, prev: s.prev, car: s.car, list: s.list, listBr: s.listBr, from: s.from } })); } catch (e) { return; }
       location.reload();
     };
+    // next.html: גרסה שפתוחה קודם רק למנהל הראשי. המכשיר שלו מסומן אחרי שהשרת אישר מי הוא, וכשמישהו אחר נכנס בו הסימון יורד
+    function nx() { try { return localStorage.getItem('dcNext') === '1'; } catch (e) { return false; } }
+    u.who = function () {
+      var m = window.APPX && window.APPX.state && window.APPX.state.me; if (!m || !window.caches || !!m.owner === nx()) return;
+      try { if (m.owner) localStorage.setItem('dcNext', '1'); else localStorage.removeItem('dcNext'); } catch (e) { return; }
+      (m.owner ? caches.open('dc-next') : caches.delete('dc-next')).then(function () { u.at = 0; u.look(); }).catch(function () {});
+    };
     u.look = function () {
       if (u.got) return u.go(); if (document.hidden || Date.now() - u.at < 60000) return; u.at = Date.now();
-      return fetch('./', { cache: 'no-cache', credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      return fetch(nx() ? './next.html' : './', { cache: 'no-cache', credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
         var m = /<meta name="dcv" content="(\d+)">/.exec(t); if (!m || +m[1] <= u.v || !/<\/html>\s*$/.test(t)) return;
         return caches.open('dc-shell-2').then(function (c) { return c.put('./', new Response(t, { headers: { 'content-type': 'text/html; charset=utf-8' } })); }).then(function () { u.got = +m[1]; u.go(); });
       }).catch(function () {});
     };
     ['pointerdown', 'keydown', 'scroll'].forEach(function (n) { document.addEventListener(n, function () { touch = Date.now(); }, { capture: true, passive: true }); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { touch = 0; u.look(); } });
-    setTimeout(u.look, 1200); setInterval(function () { if (u.got) u.go(); }, 3000); setInterval(u.look, 6e5);
+    setTimeout(u.look, 1200); setInterval(function () { u.who(); if (u.got) u.go(); }, 3000); setInterval(u.look, 6e5);
     return u; })();
 </script>
 <script type="text/x-tpl" id="tpl">

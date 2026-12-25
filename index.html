@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="dcv" content="56">
+<meta name="dcv" content="58">
 <title>רכבי הדגמות ארצי</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -157,9 +157,10 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   // חזרה לאותו מסך אחרי רענון של גרסה
   // הגיעו מהתראה: פותחים ישר את המסך שלה. SHELL.go מגיע מהאפליקציה
-  var want = location.hash === '#fill' ? 'fill' : ''; if (want) history.replaceState(history.state, '', './');
+  var hash = function () { var h = location.hash.slice(1); if (!/^(fill|reqs|quick|wait|list-(over|prob)|car-[\w-]{3,60})$/.test(h)) return ''; history.replaceState(history.state, '', './'); return h; }, want = hash();
+  window.addEventListener('hashchange', function () { var h = hash(); if (h && me.go) me.go(h); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.go && me.go) me.go(e.data.go); });
-  me.back = function () { if (want) { want = ''; return { scr: 'fill' }; } try { var b = JSON.parse(sessionStorage.getItem('dcBack') || 'null'); sessionStorage.removeItem('dcBack'); return b && Date.now() - b.t < 30000 ? b.s : null; } catch (e) { return null; } };
+  me.back = function () { if (want) { var w = want; want = ''; return { go: w }; } try { var b = JSON.parse(sessionStorage.getItem('dcBack') || 'null'); sessionStorage.removeItem('dcBack'); return b && Date.now() - b.t < 30000 ? b.s : null; } catch (e) { return null; } };
   return me; })();
   // עדכון עצמי: בפתיחה, בחזרה לאפליקציה וכל 10 דקות בודקים אם עלתה גרסה חדשה. מתרעננים רק כשלא באמצע הקלדה, חלון פתוח או שמירה
   var UP = (function () {
@@ -917,7 +918,7 @@ class Component extends DCLogic {
       if (m.dc === 'pushst') { s.setState({ pushSt: m.st });
         var td = new Date().toDateString(); if (m.st === 'off' && s.tok && !s.belled && ls('dcBell') !== td) { s.belled = true; ls('dcBell', td); setTimeout(function () { if (s.state.pushSt === 'off') s.post({ dc: 'pushask' }); }, 1500); } }
       if (m.dc === 'pushsub' && s.tok) s.run('apiAct', [s.tok, 'pushSub', { sub: m.sub }]).then(function (r) { if (r && r.ok) { s.setState({ pushSt: 'on' }); if (m.asked) s.say(r.msg); } else s.setState({ pushSt: 'off' }); }, function () { s.setState({ pushSt: 'off' }); }); };
-    window.addEventListener('message', function (e) { if (e.origin === WRAP && !window.SHELL) on(e.data || {}); }); if (window.SHELL) { window.SHELL.go = function (w) { if (w === 'fill' && s.state.me && !s.sheet() && s.state.scr !== 'fill') { var h = HOME[s.state.me.role === 'opm' ? 'mgr' : s.state.me.role]; s.setState({ qk: {}, qc: {}, scr: 'fill', prev: h, selKey: '', f: {} }); s.load(); } }; window.SHELL.to = on; s.setState({ wrapped: true }); }
+    window.addEventListener('message', function (e) { if (e.origin === WRAP && !window.SHELL) on(e.data || {}); }); if (window.SHELL) { window.SHELL.go = function (w) { s.goTo(w); }; window.SHELL.to = on; s.setState({ wrapped: true }); }
     s.post({ dc: 'hello' });
     window.addEventListener('popstate', function (e) { s.onPop(e); }); window.addEventListener('online', function () { if (s.tok) s.load(); });
     if (t) s.start(t, c); else setTimeout(function () { if (!s.tok) s.setState({ needLogin: true }); }, window.top === window ? 0 : 1500);
@@ -925,13 +926,29 @@ class Component extends DCLogic {
     setInterval(function () { if (!document.hidden && s.tok && !s.state.busy) s.load(); }, 180000);
   }
   start(tok, cache) { this.tok = tok; ls('dcTok', tok); this.setState({ needLogin: false }); if (cache && cache.me) this.take(cache, true); this.post({ dc: 'login', tok: tok }); this.load(); }
+  goSt(w, d) {
+    var r = d.me.role === 'opm' ? 'mgr' : d.me.role, h = HOME[r], ar = r === 'area', c = /^car-(.+)$/.exec(w), L = /^list-(over|prob)$/.exec(w), z = { selKey: '', q: '', f: {}, info: false, rw: '' }, o = null;
+    if (w === 'fill') o = { qk: {}, qc: {}, scr: 'fill', prev: h };
+    if (w === 'reqs') o = { scr: 'reqs', prev: 'reqs' };
+    if (w === 'wait') o = { scr: h, prev: h, wtO: true };
+    if (w === 'quick' && !ar) o = { qk: {}, scr: 'quick', prev: 'quick' };
+    if (L || (w === 'quick' && ar)) o = { scr: 'list', prev: 'list', list: L ? L[1] : 'upd', from: h, listBr: ar ? '' : d.me.br };
+    if (c && d.cars.some(function (x) { return x.id === c[1]; })) o = { scr: 'car', car: c[1], prev: h, histAll: false };
+    return o && Object.assign(z, o);
+  }
+  goTo(w) {
+    var s = this, n = s.state, t = function (o) { return Object.keys(o || {}).some(function (k) { return o[k]; }); }; if (!n.me) return;
+    if (s.sheet() || t(n.qk) || t(n.qc) || (n.f || {}).km) { s.say('קודם שומרים את מה שפתוח'); return; }
+    var o = s.goSt(w, n); if (o) { s.setState(o); var m = document.querySelector('main'); if (m) m.scrollTop = 0; } else { s.want = w; s.wantAt = Date.now(); } s.load();
+  }
   take(d, old) {
     var s0 = this;
     if (!old) { if (d.at && this.lastAt && d.at < this.lastAt) return; this.lastAt = d.at || 0; this.raw = JSON.stringify(d); }
     if ((this.pend || []).length) { d = JSON.parse(old ? JSON.stringify(d) : this.raw); this.pend.forEach(function (p) { p.fix(d); }); }
     else if (s0.lost.length) d = JSON.parse(old ? JSON.stringify(d) : this.raw);
     TODAY = un(d.today) || new Date(); if (old) { var n = new Date(); TODAY = new Date(n.getFullYear(), n.getMonth(), n.getDate()); d.hour = n.getHours(); } BR = d.br; s0.over(d); var o = {}, s = this; ['me', 'cars', 'hist', 'km', 'reqs', 'mem', 'sent', 'cap', 'credit', 'hour', 'opsErr', 'tick', 'fill'].forEach(function (k) { o[k] = d[k]; }); o.staff = d.staff || []; o.spec = d.spec || null; o.cmp = d.cmp || null; o.news = d.news || null; o.stale = !!old;
-    if (!s.state.scr) { o.scr = HOME[d.me.role === 'opm' ? 'mgr' : d.me.role]; o.prev = o.scr; var bk = window.SHELL && SHELL.back && SHELL.back(); if (bk && bk.scr) Object.assign(o, bk); } s.setState(o);
+    if (!s.state.scr) { o.scr = HOME[d.me.role === 'opm' ? 'mgr' : d.me.role]; o.prev = o.scr; var bk = window.SHELL && SHELL.back && SHELL.back(); if (bk && bk.go) { s.want = bk.go; s.wantAt = Date.now(); } else if (bk && bk.scr) Object.assign(o, bk); }
+    if (s.want) { var w = Date.now() - s.wantAt < 15000 && !s.sheet() && (!s.state.scr || s.depth() === 0) ? s.goSt(s.want, d) : null; if (w) Object.assign(o, w); if (w || s.state.scr && s.depth() > 0) s.want = ''; } s.setState(o);
     if (!old) { s.at = Date.now(); ls('dcState', s.raw); s.post({ dc: 'save', c: JSON.parse(s.raw) }); s.post({ dc: 'push', key: d.push.key, on: d.push.on }); }
   }
   load(full, first, quiet) {
@@ -997,7 +1014,7 @@ class Component extends DCLogic {
       var ageC = pre && !noKm ? '#4A5B68' : age == null ? '#8A4B08' : age <= 3 ? '#15703B' : age <= 14 ? '#8A4B08' : '#A61B1B', updText = noKm ? 'ק״מ עוד לא הוזן' : pre ? 'לפני עלייה לכביש' : age == null ? 'עוד לא עודכן' : age === 0 ? 'עודכן היום' : age === 1 ? 'עודכן אתמול' : 'עודכן לפני ' + age + ' ימים';
       var lack = c.ops ? [] : [!c.km && 'km', !c.code && 'code'].filter(Boolean), miss = (c.ops ? [] : [!road && !pre && 'עלייה לכביש']).concat([!c.color && !pre && 'צבע']).filter(Boolean);   // טרם עלה לכביש: הצבע יתמלא לבד בעלייה
       var au = String(c.auto || '').split('|'), auD = pd(au[0]);
-      return Object.assign({}, c, { cond: noCr(c.cond), condX: !CR && /תאריך הזיכוי משוער/.test(c.cond || '') ? 'תאריך הזיכוי משוער' : '', bad: bad, faults: faults, autoF: (au[1] || '').split(','), autoN: !!auD && dd(auD, TODAY) < 7, autoAt: au[0], lack: lack, miss: miss, missN: miss.length, near: near, startNeed: pre && !c.ops && (function (d) { return !d || dd(d, TODAY) > 6; })(pd(c.start) || arr), capQ: over || near, pic: picOf(c.model, c.color), thumb: THUMB, wall: stage('blue', 74), kmN: fmt(c.km), mgr: mgrOf(c.br), trimY: [c.trim, c.year].filter(Boolean).join(' · '), trimCode: [c.trim, c.year || '', c.code ? 'קוד ' + c.code : ''].filter(String).join(' · '), over: over, notUpd: notUpd, never: age == null, late: late, lateBy: late ? -left : 0, wait: wait, prob: prob, tags: tags, soft: soft, crDate: cr, crText: crText,
+      return Object.assign({}, c, { cond: noCr(c.cond), condX: !CR && /תאריך הזיכוי משוער/.test(c.cond || '') ? 'תאריך הזיכוי משוער' : '', bad: bad, exc: over || late || notUpd, faults: faults, autoF: (au[1] || '').split(','), autoN: !!auD && dd(auD, TODAY) < 7, autoAt: au[0], lack: lack, miss: miss, missN: miss.length, near: near, startNeed: pre && !c.ops && (function (d) { return !d || dd(d, TODAY) > 6; })(pd(c.start) || arr), capQ: over || near, pic: picOf(c.model, c.color), thumb: THUMB, wall: stage('blue', 74), kmN: fmt(c.km), mgr: mgrOf(c.br), trimY: [c.trim, c.year].filter(Boolean).join(' · '), trimCode: [c.trim, c.year || '', c.code ? 'קוד ' + c.code : ''].filter(String).join(' · '), over: over, notUpd: notUpd, never: age == null, late: late, lateBy: late ? -left : 0, wait: wait, prob: prob, tags: tags, soft: soft, crDate: cr, crText: crText,
         crS: 'font-weight: 800; font-size: 14.5px; color: ' + (late ? '#A61B1B' : (!cr && !pre) || (cr && left <= 8) ? '#8A4B08' : '#12296B'), wallTag: bad || over || late ? tags[0].t : '', wallTagS: bad || over || late ? tags[0].s + '; margin-top: 3px; align-self: flex-start' : 'display: none',
         diffT: diff == null ? '' : (diff < 0 ? '−' : '+') + fmt(Math.abs(diff)), diffS: 'font-size: 12.5px; font-weight: 800; color: ' + (diff < 0 ? '#A61B1B' : '#1D4ED8'), keysM: c.keys ? ' · ✓ מפתחות' : '',
         updText: updText, updShort: age == null && !pre ? 'עוד לא עודכן' : updText.replace('עודכן ', ''), ageStyle: 'font-weight: 700; color: ' + ageC, brLine: (isArea || c.br !== my) && !(s.scr === 'list' && (s.list || '').indexOf('br:') === 0) ? c.br : '',
@@ -1012,7 +1029,7 @@ class Component extends DCLogic {
     var match = function (q) { var d = np(q), l = norm(q).toLowerCase(); return function (c) { return (d.length > 2 && np(c.plate).indexOf(d) > -1) || (c.model + ' ' + fam(c.model) + ' ' + c.trim + ' ' + (c.year || '') + ' ' + c.color + ' ' + c.br).toLowerCase().indexOf(l) > -1; }; };
     var q = s.q.trim(), found = q ? cars.filter(match(q)) : [];
     if (q && s.spec) { var ql = norm(q).toLowerCase(), byText = found.some(function (c) { return match(ql.replace(/\d{3,}/g, '') === ql ? ql : '\u0000')(c); }); if (!byText && /[א-תa-z]/i.test(q)) { var sf = specFind(s.spec, cars, q); if (sf.length) found = sf.map(function (x) { return x[1] ? Object.assign({}, x[0], { soft: [{ t: '✓ ' + x[1], s: pillS('#15703B', '#E4F6EC') }].concat(x[0].soft) }) : x[0]; }); } }
-    var DEF = { upd: ['ק״מ לא עודכן', 'notUpd', 'blue', 'לא עודכן ק״מ יותר מ-14 ימים'], over: ['מעל ' + fmt(cap) + ' ק״מ', 'over', 'amber', 'עברו 5,000 ק״מ או קרובים לזה', 'capQ', 'מכסת 5,000 ק״מ'], late: ['זיכוי באיחור', 'late', 'red', 'עברו 120 יום מעלייה לכביש והרכב עדיין בסניף'], auto: ['מולאו לבד', 'autoN', 'blue', 'הפרטים הושלמו מהרישום של משרד התחבורה'], start: ['רכבים להנעה', 'startNeed', 'blue', 'עוד לא עלו לכביש. מניעים פעם בשבוע ולוחצים על הרכב לסימון'], miss: ['חסרים פרטים', 'missN', 'blue', 'לוחצים על רכב וממלאים מה שחסר'] };
+    var DEF = { upd: ['ק״מ לא עודכן', 'notUpd', 'blue', 'לא עודכן ק״מ יותר מ-14 ימים'], over: ['מעל ' + fmt(cap) + ' ק״מ', 'over', 'amber', 'עברו 5,000 ק״מ או קרובים לזה', 'capQ', 'מכסת 5,000 ק״מ'], late: ['זיכוי באיחור', 'late', 'red', 'עברו 120 יום מעלייה לכביש והרכב עדיין בסניף'], auto: ['מולאו לבד', 'autoN', 'blue', 'הפרטים הושלמו מהרישום של משרד התחבורה'], start: ['רכבים להנעה', 'startNeed', 'blue', 'עוד לא עלו לכביש. מניעים פעם בשבוע ולוחצים על הרכב לסימון'], prob: ['רכבים לטיפול', 'exc', 'blue', 'ק״מ לא עודכן או מעל 5,000 ק״מ'], miss: ['חסרים פרטים', 'missN', 'blue', 'לוחצים על רכב וממלאים מה שחסר'] };
     var whiteTag = function (col) { return 'background: #FFFFFF; border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 800; color: ' + col; };
     var tile = function (k, pool, br, from) { var D = DEF[k], L = pool.filter(function (c) { return c[D[1]]; }).sort(worst), n = L.length, nr = k === 'over' ? pool.filter(function (c) { return c.near; }).length : 0, show = (n ? L : pool).slice().sort(function (a, b) { return (a.pic === NOPIC) - (b.pic === NOPIC); }), sub, col = COL[D[2]][1];
       if (!n) sub = k === 'late' ? 'הכול בזמן' : k === 'over' ? (nr ? (nr === 1 ? 'רכב אחד מתקרב' : nr + ' מתקרבים') : 'אין חריגות') : 'הכול מעודכן';
@@ -1036,7 +1053,7 @@ class Component extends DCLogic {
     var chkT = function (c) { var x = c.chk, P = c.model + ' ' + c.plate; return x.k === 'none' ? ['לבדוק מספר רכב', P + (x.s ? ' · אולי ' + x.s + '?' : ' · לא נמצא במשרד התחבורה')] : x.k === 'diff' ? ['תאריך העלייה לכביש שונה', P + ' · במשרד התחבורה ' + x.d] : x.k === 'road' ? ['הרכב עלה לכביש', P + ' · ' + x.d] : ['נראה שהרכב כבר הועבר', P + ' · רשום על סוחר']; };
     var chkRows = cars.filter(function (c) { return c.chk; }).map(function (c) { var t = chkT(c); return { id: c.id, t: t[0], s: t[1], go: function () { self.setState({ scr: 'car', car: c.id, prev: HOME[role], histAll: false, f: {}, info: false }); top(); } }; });
     var ck = car.chk, ckFix = ck && !car.ops && (ck.k === 'diff' || (ck.k === 'none' && ck.s)), gv = s.gv && s.gv.p === np(F('plate')) ? s.gv : null;
-    var coldL = mine.filter(function (c) { return c.startNeed; });
+    var coldL = [];   // עדן, 25/12/2026: שורת ההנעה בבית ירדה. הכפתור בכרטיס נשאר. להחזיר: mine.filter(startNeed)
     var msgS = s.msg || { all: true, to: {} }, msgP = s.staff.filter(function (x) { return x.id !== s.me.id; }), msgCan = msgP.filter(function (x) { return x.push > 0; }), msgNo = msgP.filter(function (x) { return !x.push; }), msgIds = msgCan.filter(function (x) { return msgS.all || msgS.to[x.id]; }).map(function (x) { return x.id; });
     var missL = (isArea ? cars : mine).filter(function (c) { return c.missN; }), missW = missL.reduce(function (a, c) { c.miss.forEach(function (x) { if (a.indexOf(x) < 0) a.push(x); }); return a; }, []);
     var bCars = cars.filter(function (c) { return c.br === bn; }), bProb = bCars.filter(function (c) { return c.prob; }).sort(worst), bOk = bCars.filter(function (c) { return !c.prob; }).sort(byKm);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="dcv" content="84">
+<meta name="dcv" content="88">
 <title>רכבי הדגמות ארצי</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -152,13 +152,15 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
 .vwb>span:first-child{flex:none;display:flex}
 
 .insB{position:relative;width:100%;border:0;border-radius:18px;min-height:54px;background:#15703B;color:#FFF;font-size:16.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}.insB .bdg{top:-6px;left:10px}
-.insTabs{display:flex;gap:6px}.insTabs>button{flex:1;border:0;border-radius:14px;min-height:46px;font-size:15px;font-weight:800;background:#E3E9EE;color:#0B1F2A}.insTabs>button.on{background:#0B1F2A;color:#FFF}
 .insC{background:#FFF;border-radius:18px;padding:11px 13px;display:flex;flex-direction:column;gap:7px;box-shadow:0 1px 2px rgba(16,32,64,.06)}.insC .h{display:flex;justify-content:space-between;align-items:center;gap:8px}.insC .h b{font-size:16.5px;font-weight:800}.insC .h small{font-size:13px;color:#52616C;font-weight:600}
 .insTag{display:inline-block;border-radius:99px;padding:4px 11px;font-size:13px;font-weight:800;flex:none}
 .insI{display:flex;flex-direction:column;gap:6px;border-top:1px solid #EDF1F4;padding-top:9px;margin-top:2px}.insI .l{display:flex;justify-content:space-between;align-items:center;gap:8px}.insI b{font-size:15px}.insI p{margin:0;font-size:14px;color:#0B1F2A;line-height:1.4}.insI.dn b,.insI.dn p{color:#64748B;text-decoration:line-through}
 .insBr{display:flex;gap:6px}.insBr>button{flex:1;border:0;border-radius:12px;min-height:44px;font-size:14.5px;font-weight:800;padding:0 2px}
 .insGh{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.insGh b{font-size:16px;font-weight:800}.insGh small{font-size:13px;color:#64748B;font-weight:700}.insAll{border:0;border-radius:99px;background:#E8F3EC;color:#15703B;font-size:13px;font-weight:800;padding:6px 12px;min-height:32px}
 .insR{display:flex;flex-direction:column;gap:6px;padding:6px 0;border-top:1px solid #EDF1F4}.insRh{display:flex;align-items:center;justify-content:space-between;gap:8px}.insRh>span:first-child{font-weight:700;font-size:14.5px;flex:1}.insCh{display:flex;gap:6px}.insCh>button,.insT2>button{border:0;border-radius:12px;min-width:64px;min-height:40px;font-size:14px;font-weight:800;padding:0 8px}.insT2{display:flex;gap:6px}.insT2>button{flex:1}
+.insHd{display:flex;align-items:center;justify-content:space-between;border-radius:14px;padding:9px 14px;margin-top:6px;scroll-margin-top:8px}.insHd b{font-size:17px;font-weight:800}.insHd em{font-style:normal;font-size:16px;font-weight:800}.insHd.bad{background:#FBDDDD;color:#971616}.insHd.ok{background:#D9F2DF;color:#14602C}
+.insC>.l{display:flex;justify-content:space-between;align-items:center;gap:8px}.insC>.l small{font-size:13px;color:#52616C;font-weight:600}.insC .cu{font-size:15px;font-weight:700}.cuE{display:flex;gap:6px;align-items:center}.cuE .in{flex:1;min-width:0}.cuE .on{background:#15703B;color:#FFF}
+.insOkL{display:flex;flex-direction:column;gap:7px;border-top:1px solid #EDF1F4;padding-top:9px;font-size:14.5px}.insOkL b{color:#14602C;font-size:15px}.insBk{display:flex;justify-content:space-between;align-items:center;background:#FFF4DC;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700}
 .insH{font-size:13px;font-weight:800;color:#15703B}
 
 html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:Assistant,-apple-system,Arial,sans-serif}
@@ -325,13 +327,17 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
 </sc-if>
 
 <sc-if value="{{isIns}}">
-  <button onClick="{{insNew}}" class="insB">+ בדיקה חדשה</button>
-  <div class="insTabs"><sc-for list="{{insTabs}}" as="x"><button onClick="{{x.go}}" class="{{x.c}}">{{x.t}}</button></sc-for></div>
-  <sc-if value="{{insNone}}"><span class="okline">{{insNoneT}}</span></sc-if>
-  <sc-for list="{{insRows}}" as="r">
-    <div class="insC" style="margin-top: 4px"><div class="h"><span><b>{{r.car}}</b><small> · {{r.plate}}</small></span><span class="insTag" style="{{r.tagS}}">{{r.tag}}</span></div><div class="l" style="display: flex; justify-content: space-between; align-items: center"><small style="font-size: 13px; color: #52616C; font-weight: 600">{{r.sub}}</small><span style="display: flex; gap: 16px"><button onClick="{{r.tog}}" class="tlk">{{r.togT}}</button><sc-if value="{{r.delOn}}"><button onClick="{{r.del}}" class="tlk" style="color: #B91C1C">מחיקה</button></sc-if></span></div><sc-if value="{{r.items}}"><span style="font-size: 14px; line-height: 1.4">{{r.items}}</span></sc-if>
-      <sc-for list="{{r.its}}" as="x"><div class="{{x.cls}}"><div class="l"><b>{{x.title}}</b><span class="insTag" style="{{x.tagS}}">{{x.tag}}</span></div><p>{{x.note}}</p><sc-if value="{{x.open}}"><button onClick="{{x.fix}}" class="bok" style="flex: none">{{x.btn}}</button></sc-if><sc-if value="{{x.done}}"><div class="l"><span style="font-size: 13.5px; font-weight: 700; color: #15703B">{{x.doneT}}</span><button onClick="{{x.undo}}" class="tlk">ביטול</button></div></sc-if></div></sc-for></div>
-  </sc-for>
+  <button onClick="{{insNew}}" class="insB">{{insNewT}}</button>
+  <sc-for list="{{insSecs}}" as="g"><div id="{{g.id}}" class="{{g.c}}"><b>{{g.t}}</b><em>{{g.n}}</em></div>
+  <sc-if value="{{g.none}}"><span class="okline">{{g.noneT}}</span></sc-if>
+  <sc-for list="{{g.rows}}" as="r"><div class="insC">
+    <div class="h"><b>{{r.car}}</b><span class="insTag" style="{{r.tagS}}">{{r.tag}}</span></div>
+    <sc-if value="{{r.cuShow}}"><div class="l"><span class="cu">{{r.cuT}}</span><button onClick="{{r.cuGo}}" class="tlk">{{r.cuB}}</button></div></sc-if>
+    <sc-if value="{{r.cuOn}}"><div class="cuE"><input value="{{r.cuV}}" onChange="{{r.cuIn}}" placeholder="שם הלקוח" aria-label="שם הלקוח" maxlength="40" autocomplete="off" class="in"><button onClick="{{r.cuSave}}" class="b2 mini on">שמירה</button><button onClick="{{r.cuX}}" class="b2 mini">ביטול</button></div></sc-if>
+    <div class="l"><small>{{r.plate}} · {{r.sub}}</small><button onClick="{{r.tog}}" class="tlk">{{r.togT}}</button></div>
+    <sc-for list="{{r.its}}" as="x"><div class="{{x.cls}}"><div class="l"><b>{{x.title}}</b><span class="insTag" style="{{x.tagS}}">{{x.tag}}</span></div><p>{{x.note}}</p><sc-if value="{{x.open}}"><button onClick="{{x.fix}}" class="bok" style="flex: none">{{x.btn}}</button></sc-if><sc-if value="{{x.done}}"><div class="l"><span style="font-size: 13.5px; font-weight: 700; color: #15703B">{{x.doneT}}</span><button onClick="{{x.undo}}" class="tlk">ביטול</button></div></sc-if></div></sc-for>
+    <sc-if value="{{r.ex}}"><div class="insOkL"><b>{{r.goodT}}</b><sc-for list="{{r.good}}" as="x"><span>✓ {{x.t}}</span></sc-for></div></sc-if>
+    <sc-if value="{{r.delOn}}"><button onClick="{{r.del}}" class="tlk" style="color: #B91C1C; align-self: flex-start">מחיקת הבדיקה</button></sc-if></div></sc-for></sc-for>
 </sc-if>
 
 <sc-if value="{{isArea}}">
@@ -690,16 +696,18 @@ html,body{margin:0;height:100%;background:#0B1B3A;overflow:hidden;font-family:As
 <sc-if value="{{hasToast}}"><div role="status" style="position: absolute; z-index: 30; left: 16px; right: 16px; bottom: 92px; background: #0B1F2A; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: 14.5px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.3)">{{toast}}</div></sc-if>
 <sc-if value="{{insOpen}}">
   <div class="ov"><div class="sh" style="gap: 9px">
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><b style="font-size: 21px; font-weight: 800">בדיקת רכב מסירה</b><button onClick="{{closeSheets}}" class="tlk" style="color: #52616C">ביטול</button></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><b id="ins_top" style="font-size: 21px; font-weight: 800">בדיקת רכב מסירה</b><button onClick="{{insClose}}" class="b2 mini">סגירה</button></div>
+    <sc-if value="{{insBack}}"><div class="insBk"><span>ממשיכים בדיקה שלא נשמרה</span><button onClick="{{insClear}}" class="tlk">להתחיל מחדש</button></div></sc-if>
     <span class="lb">מותג</span><div class="insBr"><sc-for list="{{insBrands}}" as="b"><button onClick="{{b.pick}}" style="{{b.style}}">{{b.label}}</button></sc-for></div>
     <label class="pI"><i>IL</i><input type="tel" inputmode="numeric" maxlength="10" placeholder="מספר רכב" aria-label="מספר רכב" autocomplete="off" value="{{insPlV}}" onChange="{{insPlOn}}"></label>
     <label>דגם (לא חובה)<input value="{{insModV}}" onChange="{{insModOn}}" class="in"></label><sc-if value="{{insHit}}"><span class="insH">✨ מולא לבד ממשרד התחבורה</span></sc-if>
+    <label>שם הלקוח (לא חובה)<input value="{{insCuV}}" onChange="{{insCuOn}}" maxlength="40" autocomplete="off" class="in"></label>
     <sc-for list="{{insGroups}}" as="g"><div class="insGh"><b>{{g.g}} <small>{{g.cnt}}</small></b><button onClick="{{g.all}}" class="insAll">הכול תקין</button></div>
-      <sc-for list="{{g.rows}}" as="r"><div class="insR"><div class="insRh"><span>{{r.t}}</span><span class="insCh"><button onClick="{{r.okGo}}" style="{{r.okS}}">✓ תקין</button><button onClick="{{r.badGo}}" style="{{r.badS}}">ליקוי</button></span></div>
+      <sc-for list="{{g.rows}}" as="r"><div class="insR" id="{{r.id}}"><div class="insRh"><span>{{r.t}}</span><span class="insCh"><button onClick="{{r.okGo}}" style="{{r.okS}}">✓ תקין</button><button onClick="{{r.badGo}}" style="{{r.badS}}">לא תקין</button></span></div>
         <sc-if value="{{r.isBad}}"><div class="insT2"><button onClick="{{r.fGo}}" style="{{r.fS}}">🔧 תקלה</button><button onClick="{{r.pGo}}" style="{{r.pS}}">✨ פוליש</button></div><input value="{{r.nv}}" onChange="{{r.non}}" placeholder="{{r.ph}}" class="in"></sc-if></div></sc-for>
     </sc-for>
     <span class="s">{{insProg}}</span>
-    <button onClick="{{insSave}}" class="bpri" style="{{insSaveS}}">שמירת הבדיקה</button>
+    <button onClick="{{insSave}}" class="bpri" style="{{insSaveS}}">{{insSaveT}}</button>
   </div></div>
 </sc-if>
 <sc-if value="{{noteOpen}}"><div class="ov"><div class="sh"><b class="t">{{noteT}}</b><sc-if value="{{noteBad}}"><span class="s">כולם יראו שיש תקלה ברכב, והסניף יקבל התראה.</span></sc-if><label>מה רואים<input value="{{f.note.v}}" onChange="{{f.note.on}}" placeholder="{{notePh}}" class="in"></label><label class="b2 pick">{{imgT}}<input type="file" accept="image/*" onChange="{{imgOn}}"></label><sc-if value="{{img}}"><img src="{{img}}" alt="התמונה שצורפה" class="pv"></sc-if><div style="display: flex; gap: 8px"><button onClick="{{noteSave}}" class="bpri" style="{{noteSB}}">{{noteST}}</button><button onClick="{{closeSheets}}" class="b2">ביטול</button></div></div></div></sc-if>
@@ -945,7 +953,7 @@ class Component extends DCLogic {
   dep() { var s = this.state; if (!s.me || !s.scr) return 0; return (s.scr === 'list' && s.fromBr ? 3 : ['fill', 'ins', 'car', 'list', 'staff', 'arc', 'chat'].indexOf(s.scr) > -1 || (s.scr === 'all' && s.selKey) ? 2 : s.scr === 'cust' || s.scr === 'vs' ? 3 : s.scr === 'home' || s.scr === 'area' || s.scr === 'dl' ? 0 : 1) + (this.sheet() ? 1 : 0); }
   trail() { if (!window.SHELL || this.pop) return; var d = this.depth(); while (this.hd < d) window.history.pushState({ d: ++this.hd }, ''); if (this.hd > d) { this.pop = true; window.history.go(d - this.hd); } }
   onPop(e) { var s = this, k; s.hd = (e.state && e.state.d) || 0; if (s.pop) { s.pop = false; s.trail(); return; } if (!s.state.me || s.state.busy) { s.trail(); return; }
-    if (k = s.sheet()) { if (['cf', 'photo', 'pk', 'ask', 'info', 'roadO', 'plO', 'dlr', 'dts', 'callBr'].indexOf(k) > -1) { var o = { waMode: false }; if (['info', 'roadO', 'plO', 'dlr', 'dts'].indexOf(k) > -1) o.f = {}; o[k] = k === 'photo' || k === 'callBr' ? '' : null; s.setState(o); } else s.setState({ newCode: null, user: null, msg: null, many: null, add: false, rm: false, mail: '', nr: null, req: false, note: false, img: '', f: {}, insOpen: false, insF: null }); }
+    if (k = s.sheet()) { if (['cf', 'photo', 'pk', 'ask', 'info', 'roadO', 'plO', 'dlr', 'dts', 'callBr'].indexOf(k) > -1) { var o = { waMode: false }; if (['info', 'roadO', 'plO', 'dlr', 'dts'].indexOf(k) > -1) o.f = {}; o[k] = k === 'photo' || k === 'callBr' ? '' : null; s.setState(o); } else s.setState({ newCode: null, user: null, msg: null, many: null, add: false, rm: false, mail: '', nr: null, req: false, note: false, img: '', f: {}, insOpen: false }); }
     else if (s.dep() > 1) s._back(); else if (s.dep() === 1) s._home(); else if (s.vw) s.vwOut(); s.trail(); }
   findP(v) {
     var s = this, p = np(v), o = s.state.plO; clearTimeout(s.fP); if (!o) return; if (o.p !== p) s.setState({ plO: { id: o.id, was: o.was, p: p, st: '' } });
@@ -1038,7 +1046,7 @@ class Component extends DCLogic {
     return (s.vw ? s.run('apiView', [s.tok, s.vw.id, !!full]) : s.run('apiState', [s.tok, !!full, !!first])).then(function (r) { if (q !== s.seq) return; if (r.code) { s.out(); return; } if (!r.ok) { if (!quiet) s.fail(r.err); return; } s.take(r.state); s.goPush(r.state); if (r.state.old && !full) s.load(true); else s.setState({ stale: false }); s.resend(); s.oopGo(); }, function () { if (q === s.seq && !quiet) s.fail('אין חיבור כרגע'); });
   }
   fail(m) { this.say(this.state.me ? m + '. מוצג המידע האחרון' : m); if (!this.state.me) { var s = this; setTimeout(function () { s.load(); }, 5000); } }
-  out() { this.vwOut(true); this.tok = ''; this.raw = null; this.lastAt = 0; this.pend = []; ls('dcTok', ''); ls('dcState', ''); ls('dcMany', ''); ls('dcErr', ''); this.post({ dc: 'logout' }); this.setState({ me: null, scr: '', needLogin: true, busy: false, code: '', loginErr: 'הקוד הוחלף. צריך להיכנס שוב' }); }
+  out() { this.vwOut(true); this.tok = ''; this.raw = null; this.lastAt = 0; this.pend = []; ls('dcTok', ''); ls('dcState', ''); ls('dcMany', ''); ls('dcErr', ''); this.post({ dc: 'logout' }); this.setState({ me: null, scr: '', insOpen: false, insF: null, insCu: null, needLogin: true, busy: false, code: '', loginErr: 'הקוד הוחלף. צריך להיכנס שוב' }); }
   login() {
     var s = this, c = np(s.state.code); if (s.state.busy) return; if (c.length !== 8) { s.setState({ loginErr: 'הקוד הוא 8 ספרות' }); return; } s.setState({ busy: true, loginErr: '' });
     s.run('apiLogin', [c]).then(function (r) { if (!r.ok) { s.setState({ busy: false, loginErr: r.err }); return; } s.tok = r.tok; ls('dcTok', r.tok); s.setState({ busy: false, needLogin: false, code: '' }); s.post({ dc: 'login', tok: r.tok }); s.take(r.state); s.load(false, true); }, function () { s.setState({ busy: false, loginErr: 'אין חיבור. נסו שוב' }); });
@@ -1433,37 +1441,44 @@ class Component extends DCLogic {
     var title = function (k) { var it = items.filter(function (x) { return x.k === k; })[0]; return it ? it.t : k; }, carT = function (c) { return [c.brand, c.model].filter(Boolean).join(' '); };
     var resOf = function (b) { var o = b.filter(function (x) { return !x.d; }); return o.some(function (x) { return x.t === 'f'; }) ? 'תקלה' : o.length ? 'פוליש' : b.length ? 'טופל' : 'תקין'; };
     var TAG = { 'תקלה': 'background: #FBDDDD; color: #971616', 'פוליש': 'background: #FFE9C7; color: #7A3E04', 'טופל': 'background: #E1EAFD; color: #1D3F8F', 'תקין': 'background: #D9F2DF; color: #14602C' };
-    var when = function (a) { return String(a || '').replace(/\/\d{4}/, ''); }, tab = s.insTab === 'all' ? 'all' : 'open', me = s.me ? s.me.n : '', top = function () { setTimeout(function () { var m = document.querySelector('main'); if (m) m.scrollTop = 0; }, 0); };
+    var when = function (a) { return String(a || '').replace(/\/\d{4}/, ''); }, me = s.me ? s.me.n : '', top = function () { setTimeout(function () { var m = document.querySelector('main'); if (m) m.scrollTop = 0; }, 0); };
+    var here = function () { return self.state.scr === 'ins'; }, upIns = function (id, f) { return function (d) { d.ins = (d.ins || []).map(function (y) { return y.id === id ? Object.assign({}, y, f(y)) : y; }); }; };
     var fix = function (c, x, v) { return function () { var d8 = new Date(), dd = ('0' + d8.getDate()).slice(-2) + '/' + ('0' + (d8.getMonth() + 1)).slice(-2);
-      self.quickAct('insFix', { id: c.id, k: x.k, on: v }, function (d) { d.ins = (d.ins || []).map(function (y) { if (y.id !== c.id) return y; var b = y.bad.map(function (z) { return z.k === x.k ? Object.assign({}, z, { d: v ? me + ' · ' + dd : '' }) : z; }); return Object.assign({}, y, { bad: b, res: resOf(b) }); }); }, null, null, { what: (x.t === 'p' ? 'סימון פוליש: ' : 'סימון תקלה: ') + title(x.k), no: function () { return self.state.scr !== 'ins'; } }); }; };
-    var rows = [], itemRow = function (c, x) { return { cls: 'insI' + (x.d ? ' dn' : ''), title: title(x.k), tag: x.t === 'p' ? '✨ פוליש' : '🔧 תקלה', tagS: x.t === 'p' ? TAG['פוליש'] : TAG['תקלה'], note: x.n, open: !x.d, btn: x.t === 'p' ? '✓ הפוליש בוצע' : '✓ התקלה תוקנה', fix: fix(c, x, true), done: !!x.d, doneT: '✓ ' + (x.t === 'p' ? 'פוליש בוצע' : 'תוקן') + ' · ' + x.d, undo: fix(c, x, false) }; };
+      self.quickAct('insFix', { id: c.id, k: x.k, on: v }, upIns(c.id, function (y) { var b = y.bad.map(function (z) { return z.k === x.k ? Object.assign({}, z, { d: v ? me + ' · ' + dd : '' }) : z; }); return { bad: b, res: resOf(b) }; }), null, null, { what: (x.t === 'p' ? 'סימון פוליש: ' : 'סימון תקלה: ') + title(x.k), no: here }); }; };
+    var itemRow = function (c, x) { return { cls: 'insI' + (x.d ? ' dn' : ''), title: title(x.k), tag: x.t === 'p' ? '✨ פוליש' : '🔧 תקלה', tagS: x.t === 'p' ? TAG['פוליש'] : TAG['תקלה'], note: x.n, open: !x.d, btn: x.t === 'p' ? '✓ הפוליש בוצע' : '✓ התקלה תוקנה', fix: fix(c, x, true), done: !!x.d, doneT: '✓ ' + (x.t === 'p' ? 'פוליש בוצע' : 'תוקן') + ' · ' + x.d, undo: fix(c, x, false) }; };
     var del = function (c) { return function () { self.setState({ toast: '', cf: { t: 'למחוק את הבדיקה?', s: carT(c) + ' · ' + c.plate, b: 'כן, למחוק', red: true, go: function () { self.setState({ cf: null }); self.act('insDel', { id: c.id }); } } }); }; };
-    (tab === 'open' ? open : L).forEach(function (c) { var ex = tab === 'all' && !!(s.insX || {})[c.id]; rows.push({ delOn: tab === 'all' && role === 'area', del: del(c), togOn: tab === 'all', togT: tab === 'open' ? '' : ex ? 'סגירה' : 'פירוט', tog: function () { var x = Object.assign({}, self.state.insX); x[c.id] = !x[c.id]; self.setState({ insX: x }); }, car: carT(c), plate: c.plate, tag: c.res, tagS: TAG[c.res], sub: c.who + ' · ' + when(c.at), items: tab === 'open' ? '' : c.bad.length ? c.bad.map(function (x) { return title(x.k) + (x.t === 'p' ? ' (פוליש)' : ' (תקלה)'); }).join(' · ') : 'הכול תקין', its: tab === 'open' ? c.bad.map(function (x) { return itemRow(c, x); }) : ex ? items.filter(function (it) { return !it.gift || cfg.gift.indexOf(c.brand) > -1; }).map(function (it) { var x = c.bad.filter(function (y) { return y.k === it.k; })[0]; return x ? Object.assign(itemRow(c, x), { open: false, done: false, note: x.n + (x.d ? ' · ✓ טופל: ' + x.d : '') }) : { cls: 'insI', title: it.t, tag: '✓ תקין', tagS: TAG['תקין'], note: '', open: false, done: false, btn: '', fix: null, doneT: '', undo: null }; }) : [] }); });
-    var tabs = [{ t: 'פתוחים · ' + open.length, c: tab === 'open' ? 'on' : '', go: function () { self.setState({ insTab: 'open' }); top(); } }, { t: 'נבדקו · ' + L.length, c: tab === 'all' ? 'on' : '', go: function () { self.setState({ insTab: 'all' }); top(); } }];
+    var card = function (c) { var ex = !!(s.insX || {})[c.id], op = isOpen(c), cu = s.insCu && s.insCu.id === c.id ? s.insCu : null, good = items.filter(function (it) { return (!it.gift || cfg.gift.indexOf(c.brand) > -1) && !c.bad.some(function (y) { return y.k === it.k; }); });
+      return { id: c.id, car: carT(c), plate: c.plate, tag: c.res, tagS: TAG[c.res], sub: c.who + ' · ' + when(c.at), its: op || ex ? c.bad.map(function (x) { return itemRow(c, x); }) : [], ex: ex, good: ex ? good.map(function (it) { return { t: it.t }; }) : [], goodT: 'תקין · ' + good.length,
+        togT: ex ? 'סגירה' : 'מה נבדק', tog: function () { var x = Object.assign({}, self.state.insX); x[c.id] = !x[c.id]; self.setState({ insX: x }); }, delOn: ex && role === 'area', del: del(c),
+        cuOn: !!cu, cuShow: !cu, cuT: c.cust ? 'לקוח: ' + c.cust : 'בלי שם לקוח', cuB: c.cust ? 'שינוי שם' : '+ שם לקוח', cuGo: function () { self.setState({ insCu: { id: c.id, v: c.cust || '' } }); }, cuV: cu ? cu.v : '', cuIn: function (e) { if (self.state.insCu && self.state.insCu.id === c.id) self.setState({ insCu: { id: c.id, v: e.target.value } }); }, cuX: function () { self.setState({ insCu: null }); },
+        cuSave: function () { var v = String((self.state.insCu || {}).v || '').replace(/\s+/g, ' ').trim(); if (v.length === 1) { self.say('השם קצר מדי'); return; } if (v === (c.cust || '')) { self.setState({ insCu: null }); return; } self.quickAct('insCust', { id: c.id, cust: v }, upIns(c.id, function () { return { cust: v }; }), { insCu: null }, null, { what: 'שם הלקוח', no: here }); } }; };
+    var good = L.filter(function (c) { return !isOpen(c); }), secs = [{ id: 'insBad', c: 'insHd bad', t: 'לא תקינים', n: open.length, rows: open.map(card), none: !open.length, noneT: '✓ אין רכבים לא תקינים' }, { id: 'insOk', c: 'insHd ok', t: 'תקינים', n: good.length >= 80 ? '80 האחרונים' : good.length, rows: good.map(card), none: !good.length, noneT: 'עוד אין רכבים תקינים' }];
+    var blank = function () { return { id: Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(6)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''), brand: '', plate: '', model: '', color: '', cust: '', hit: '', autoM: '', ans: {}, typ: {}, nt: {} }; }, used = function (f) { return !!f && !!(f.brand || f.plate || f.model || f.cust || Object.keys(f.ans).length); };
     var o = {
-      insBtnOn: on && (sc === 'home' || sc === 'area'), insN: open.length, isIns: on && sc === 'ins', insTabs: tabs, insRows: rows,
-      insNone: !rows.length, insNoneT: tab === 'open' ? '✓ אין תקלות ואין פוליש שמחכים' : 'עוד לא נבדק אף רכב',
-      insGo: function () { self.setState({ scr: 'ins', prev: 'ins', insTab: 'open', q: '', f: {}, info: false, histAll: false, fromBr: '', kmO: false, qk: {}, stF: '', mt: '' }); top(); },
-      insNew: function () { var id = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(6)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); self.setState({ insOpen: true, insF: { id: id, brand: '', plate: '', model: '', color: '', hit: '', autoM: '', ans: {}, typ: {}, nt: {} } }); },
-      insOpen: false, insBrands: [], insPlV: '', insPlOn: null, insModV: '', insModOn: null, insHit: false, insGroups: [], insProg: '', insSave: null, insSaveS: ''
+      insBtnOn: on && (sc === 'home' || sc === 'area'), insN: open.length, isIns: on && sc === 'ins', insSecs: secs,
+      insGo: function () { self.setState({ scr: 'ins', prev: 'ins', insCu: null, q: '', f: {}, info: false, histAll: false, fromBr: '', kmO: false, qk: {}, stF: '', mt: '' }); top(); },
+      insNew: function () { var f = self.state.insF, k = used(f); self.setState({ insOpen: true, insCu: null, insF: k ? Object.assign({}, f, { back: true }) : blank() }); }, insNewT: used(s.insF) ? 'המשך הבדיקה שהתחלת' : '+ בדיקה חדשה',
+      insClose: function () { self.setState({ insOpen: false, toast: '' }); }, insBack: false, insClear: function () { self.setState({ insF: blank() }); },
+      insOpen: false, insBrands: [], insPlV: '', insPlOn: null, insModV: '', insModOn: null, insCuV: '', insCuOn: null, insHit: false, insGroups: [], insProg: '', insSave: null, insSaveS: '', insSaveT: ''
     };
     if (!on || !s.insOpen || !s.insF) return o;
-    var set = function (p) { self.setState({ insF: Object.assign({}, self.state.insF, p) }); }, put = function (k, key, v) { var x = Object.assign({}, self.state.insF[k]); x[key] = v; var p = {}; p[k] = x; set(p); };
+    var set = function (p) { if (self.state.insF) self.setState({ insF: Object.assign({}, self.state.insF, p) }); }, put = function (k, key, v) { if (!self.state.insF) return; var x = Object.assign({}, self.state.insF[k]); x[key] = v; var p = {}; p[k] = x; set(p); };
     var vis = items.filter(function (it) { return !it.gift || cfg.gift.indexOf(F.brand) > -1; }), ans = F.ans || {}, left = vis.filter(function (it) { return !ans[it.k]; });
     var chip = function (a) { return 'background: ' + (a ? '#15703B; color: #FFF' : '#E3E9EE; color: #0B1F2A'); }, chipR = function (a) { return 'background: ' + (a ? '#B91C1C; color: #FFF' : '#E3E9EE; color: #0B1F2A'); }, chipP = function (a) { return 'background: ' + (a ? '#B45309; color: #FFF' : '#E3E9EE; color: #0B1F2A'); };
     var grp = []; vis.forEach(function (it) { var g = grp.filter(function (x) { return x.g === it.g; })[0]; if (!g) grp.push(g = { g: it.g, L: [] }); g.L.push(it); });
     o.insOpen = true; o.insBrands = cfg.brands.map(function (b) { return { label: b, style: chip(F.brand === b), pick: function () { set({ brand: b }); } }; });
-    o.insPlV = F.plate; o.insPlOn = function (e) { self.insPlate(e.target.value); }; o.insModV = F.model; o.insModOn = function (e) { set({ model: e.target.value }); }; o.insHit = F.hit === 'yes';
+    o.insPlV = F.plate; o.insPlOn = function (e) { self.insPlate(e.target.value); }; o.insModV = F.model; o.insModOn = function (e) { set({ model: e.target.value }); }; o.insHit = F.hit === 'yes'; o.insCuV = F.cust || ''; o.insCuOn = function (e) { set({ cust: e.target.value }); }; o.insBack = !!F.back;
     o.insGroups = grp.map(function (g) { var n = g.L.filter(function (it) { return ans[it.k]; }).length;
-      return { g: g.g, cnt: n + ' מתוך ' + g.L.length, all: function () { var a = Object.assign({}, self.state.insF.ans); g.L.forEach(function (it) { a[it.k] = 'ok'; }); set({ ans: a }); },
+      return { g: g.g, cnt: n + ' מתוך ' + g.L.length, all: function () { var a = Object.assign({}, self.state.insF.ans); g.L.forEach(function (it) { if (a[it.k] !== 'bad') a[it.k] = 'ok'; }); set({ ans: a }); },
         rows: g.L.map(function (it) { var a = ans[it.k], ty = (F.typ || {})[it.k];
-          return { t: it.t, okS: chip(a === 'ok'), badS: chipR(a === 'bad'), okGo: function () { put('ans', it.k, 'ok'); }, badGo: function () { put('ans', it.k, 'bad'); }, isBad: a === 'bad',
-            fS: chipR(ty === 'f'), pS: chipP(ty === 'p'), fGo: function () { put('typ', it.k, 'f'); }, pGo: function () { put('typ', it.k, 'p'); }, ph: ty === 'p' ? 'מה לפלס? למשל: שריטה בדלת אחורית' : 'מה התקלה?', nv: (F.nt || {})[it.k] || '', non: function (e) { put('nt', it.k, e.target.value); } }; }) }; });
-    var need = function () { if (!F.brand) return 'בחרו מותג'; if (np(F.plate).length < 7) return 'כתבו מספר רכב'; if (left.length) return 'חסר סימון: ' + left[0].t;
-      for (var i = 0; i < vis.length; i++) { var it = vis[i]; if (ans[it.k] !== 'bad') continue; if (!(F.typ || {})[it.k]) return 'בליקוי בוחרים תקלה או פוליש: ' + it.t; if (String((F.nt || {})[it.k] || '').trim().length < 2) return ((F.typ || {})[it.k] === 'p' ? 'כתבו מה לפלס: ' : 'כתבו מה התקלה: ') + it.t; } return ''; };
-    var nb = vis.filter(function (it) { return ans[it.k] === 'bad'; }).length, w = need();
-    o.insProg = (vis.length - left.length) + ' מתוך ' + vis.length + ' נבדקו' + (nb ? ' · ' + nb + ' ליקויים' : ''); o.insSaveS = w ? 'opacity: .55' : '';
-    o.insSave = function () { if (w) { self.say(w); return; } var f = self.state.insF; self.act('insSave', { id: f.id, brand: f.brand, plate: np(f.plate), model: f.model, color: f.color, ans: f.ans, typ: f.typ, nt: f.nt }, { insOpen: false, insF: null }); };
+          return { id: 'ins_' + it.k, t: it.t, okS: chip(a === 'ok'), badS: chipR(a === 'bad'), okGo: function () { put('ans', it.k, 'ok'); }, badGo: function () { put('ans', it.k, 'bad'); }, isBad: a === 'bad',
+            fS: chipR(ty === 'f'), pS: chipP(ty === 'p'), fGo: function () { put('typ', it.k, 'f'); }, pGo: function () { put('typ', it.k, 'p'); }, ph: ty === 'p' ? 'איפה צריך פוליש?' : ty === 'f' ? 'מה התקלה?' : 'מה הבעיה?', nv: (F.nt || {})[it.k] || '', non: function (e) { put('nt', it.k, e.target.value); } }; }) }; });
+    var need = function () { if (!F.brand) return ['בחרו מותג', 'חסר מותג', 'ins_top']; var pl = np(F.plate).length; if (pl < 7 || pl > 8) return ['מספר רכב הוא 7 או 8 ספרות', pl ? 'מספר הרכב לא שלם' : 'חסר מספר רכב', 'ins_top'];
+      for (var i = 0; i < vis.length; i++) { var it = vis[i], ty = (F.typ || {})[it.k]; if (ans[it.k] !== 'bad') continue; if (!ty) return ['בליקוי בוחרים תקלה או פוליש: ' + it.t, 'חסר: תקלה או פוליש', 'ins_' + it.k]; if (String((F.nt || {})[it.k] || '').trim().length < 2) return [(ty === 'p' ? 'כתבו איפה צריך פוליש: ' : 'כתבו מה התקלה: ') + it.t, ty === 'p' ? 'חסר: איפה הפוליש' : 'חסר: מה התקלה', 'ins_' + it.k]; }
+      if (left.length) return ['חסר סימון: ' + left[0].t, left.length === 1 ? 'נשארה בדיקה אחת' : 'נשארו ' + left.length + ' בדיקות', 'ins_' + left[0].k]; return null; };
+    var nb = vis.filter(function (it) { return ans[it.k] === 'bad'; }).length, w = need(), see = function (id) { setTimeout(function () { var e = document.getElementById(id); if (e) e.scrollIntoView({ block: 'center' }); }, 60); };
+    o.insProg = (vis.length - left.length) + ' מתוך ' + vis.length + ' נבדקו' + (nb ? ' · ' + (nb === 1 ? 'אחד לא תקין' : nb + ' לא תקינים') : ''); o.insSaveS = w ? 'background: #64748B' : ''; o.insSaveT = w ? w[1] : 'שמירת הבדיקה';
+    o.insSave = function () { if (w) { self.say(w[0]); see(w[2]); return; } var f = self.state.insF; self.act('insSave', { id: f.id, brand: f.brand, plate: np(f.plate), model: f.model, color: f.color, cust: f.cust, ans: f.ans, typ: f.typ, nt: f.nt }, { insOpen: false, insF: null }, function () { setTimeout(function () { var e = document.getElementById(nb ? 'insBad' : 'insOk'); if (e) e.scrollIntoView({ block: 'start' }); }, 80); }); };
     return o;
   }
 }
